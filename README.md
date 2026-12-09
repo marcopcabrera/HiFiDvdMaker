@@ -27,7 +27,7 @@ flatpak install --user HiFiDvdMaker.flatpak
 ## Features
 
 - **High-Fidelity Audio Support**: Author uncompressed, CD-quality (LPCM) audio DVDs with pristine fidelity.
-- **AC3 Compression Option**: Optional Dolby Digital (AC3) audio encoding support for maximum compatibility and space savings.
+- **AC3 Compression Option**: Optional standard AC3 audio encoding support for maximum compatibility and space savings.
 - **Multiple Output Formats**: Export your creation as an ISO disc image file or directly as a `VIDEO_TS` folder structure.
 - **Standalone DVD Navigation**: Generates standard DVD tracks/chapters that allow skipping forward and backward on any home DVD player or car system using the remote control.
 - **Compilation Cover Art**: Easily upload custom cover art to display as the background for your music compilation disc.

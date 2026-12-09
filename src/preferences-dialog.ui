@@ -26,7 +26,7 @@
                   <object class="GtkStringList">
                     <items>
                       <item translatable="yes">PCM / LPCM (Sin compresión)</item>
-                      <item translatable="yes">AC3 (Dolby Digital)</item>
+                      <item translatable="yes">AC3 (Estándar DVD)</item>
                     </items>
                   </object>
                 </property>
