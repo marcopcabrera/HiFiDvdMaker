@@ -28,14 +28,119 @@ from .dvd_engine import DVDEngine, ProcessCancelledError
 _ = gettext.gettext
 Gst.init(None)
 
+CSS_STYLES = """
+preferencesgroup > box label.dim-label,
+preferencesgroup label.dim-label.caption,
+preferencesgroup .dim-label {
+    font-size: 8.5pt;
+}
+list.transparent-list {
+    background-color: transparent;
+}
+list.transparent-list > row {
+    background-color: transparent;
+}
+list.transparent-list > row:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+row.row-divider {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+row.no-padding-row {
+    padding: 0px;
+}
+statuspage.empty-status .icon {
+    -gtk-icon-size: 64px;
+    margin-bottom: 8px;
+    opacity: 0.65;
+}
+statuspage.empty-status .title {
+    font-size: 13pt;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+statuspage.empty-status .description {
+    font-size: 10pt;
+    margin-top: 0px;
+    opacity: 0.72;
+}
+label.empty-note {
+    font-size: 8.5pt;
+    opacity: 0.55;
+    margin-top: 6px;
+}
+.tv-screen,
+.tv-screen statuspage,
+.tv-screen picture {
+    background-color: #000000;
+    color: #ffffff;
+}
+label.format-badge {
+    background-color: rgba(53, 132, 228, 0.22);
+    color: #78aeed;
+    border: none;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 7.5pt;
+    font-weight: 800;
+}
+list.audio-list row .subtitle {
+    opacity: 1.0;
+}
+window:backdrop button.dim-on-backdrop,
+window:backdrop label.format-badge,
+window:backdrop list.audio-list row .subtitle {
+    opacity: 0.45;
+}
+.drop-highlight {
+    outline: 2px dashed #62a0ea;
+    outline-offset: -4px;
+    background-color: rgba(53, 132, 228, 0.12);
+}
+"""
+
+
+class Aspect16x9Bin(Adw.Bin):
+    """Contenedor auxiliar que notifica cambios de tamaño de ventana tras el layout."""
+
+    __gtype_name__ = "Aspect16x9Bin"
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._resize_cb = None
+        self._last_dims = (0, 0)
+        self.set_size_request(-1, 236)
+
+    def do_snapshot(self, snapshot):
+        root = self.get_root()
+        rw = root.get_width() if root else 0
+        rh = root.get_height() if root else 0
+        dims = (rw, rh)
+        last_dims = getattr(self, "_last_dims", (0, 0))
+        if dims != last_dims:
+            self._last_dims = dims
+            cb = getattr(self, "_resize_cb", None)
+            if cb:
+                GLib.idle_add(cb)
+        Adw.Bin.do_snapshot(self, snapshot)
+
 
 @Gtk.Template(resource_path="/io/github/marcopcabrera/hifidvdmaker/window.ui")
 class HiFiDvdMakerWindow(Adw.ApplicationWindow):
     __gtype_name__ = "HiFiDvdMakerWindow"
 
+    box_contenedor_raiz = Gtk.Template.Child()
+    col_audio = Gtk.Template.Child()
+    group_portada = Gtk.Template.Child()
+    card_portada = Gtk.Template.Child()
+    box_preview = Gtk.Template.Child()
+    group_ajustes = Gtk.Template.Child()
+
     btn_add_audio = Gtk.Template.Child()
+    btn_clear_audio = Gtk.Template.Child()
     list_audio_files = Gtk.Template.Child()
     btn_select_cover = Gtk.Template.Child()
+    btn_remove_cover = Gtk.Template.Child()
     row_portada = Gtk.Template.Child()
     preview_stack = Gtk.Template.Child()
     img_preview = Gtk.Template.Child()
@@ -52,10 +157,7 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        # Establece el icono de la ventana para el dock y la barra de tareas
         self.set_icon_name("io.github.marcopcabrera.HiFiDvdMaker")
-
-        # Instancia de GSettings
         self.settings = Gio.Settings.new("io.github.marcopcabrera.HiFiDvdMaker")
 
         self.audio_files = []
@@ -66,35 +168,33 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         self.current_engine = None
 
         css_provider = Gtk.CssProvider()
-        css_provider.load_from_string("""
-            .preview-card {
-                border-radius: 8px;
-            }
-            .preview-card picture,
-            .preview-card image,
-            .preview-card stack {
-                border-radius: 8px;
-            }
-        """)
+        css_provider.load_from_string(CSS_STYLES)
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(),
             css_provider,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+            Gtk.STYLE_PROVIDER_PRIORITY_USER,
         )
 
-        # Recorte nativo GTK4 para la vista previa
         if hasattr(self, "preview_stack") and self.preview_stack:
             self.preview_stack.set_overflow(Gtk.Overflow.HIDDEN)
+            self.preview_stack.add_css_class("tv-screen")
 
-        # Registrar las acciones de la ventana
         self.setup_window_actions()
+        self.setup_drag_and_drop()
+        self._last_win_dims = (0, 0)
+        self.add_tick_callback(self._on_frame_tick)
 
-        # Conectar clics de botones a sus acciones correspondientes
         self.btn_add_audio.connect(
             "clicked", lambda b: self.activate_action("win.add-audio", None)
         )
+        self.btn_clear_audio.connect(
+            "clicked", self.on_clear_audio_clicked
+        )
         self.btn_select_cover.connect(
             "clicked", lambda b: self.activate_action("win.select-cover", None)
+        )
+        self.btn_remove_cover.connect(
+            "clicked", self.on_remove_cover_clicked
         )
         self.btn_select_output.connect(
             "clicked", lambda b: self.activate_action("win.select-output", None)
@@ -102,6 +202,11 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         self.btn_generar.connect(
             "clicked", lambda b: self.activate_action("win.generate-dvd", None)
         )
+
+        self.list_audio_files.add_css_class("audio-list")
+        self.btn_add_audio.add_css_class("dim-on-backdrop")
+        self.btn_select_cover.add_css_class("dim-on-backdrop")
+        self.btn_select_output.add_css_class("dim-on-backdrop")
 
         self.combo_sistema_tv.connect(
             "notify::selected", self.on_sistema_tv_changed
@@ -118,10 +223,36 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
 
         self.switch_normalizar.set_active(False)
 
-        # Cargar preferencia guardada del formato de audio
         formato_guardado = self.settings.get_string("audio-format")
         idx_inicial = 1 if formato_guardado == "ac3" else 0
         self.combo_formato_audio.set_selected(idx_inicial)
+
+        # Estado vacío centrado nativo para lista de pistas
+        status_empty = Adw.StatusPage()
+        status_empty.set_icon_name("audio-x-generic-symbolic")
+        status_empty.set_title(_("No hay pistas de audio"))
+        status_empty.set_description(_("Usa el botón '+' superior para agregar archivos"))
+        status_empty.set_vexpand(True)
+        status_empty.add_css_class("compact")
+        status_empty.add_css_class("empty-status")
+
+        lbl_nota = Gtk.Label(
+            label=_("Se recomienda FLAC o WAV sin pérdidas.\nLos archivos comprimidos (MP3, OGG, M4A)\nno mejorarán su calidad original.")
+        )
+        lbl_nota.set_wrap(True)
+        lbl_nota.set_justify(Gtk.Justification.CENTER)
+        lbl_nota.set_halign(Gtk.Align.CENTER)
+        lbl_nota.set_xalign(0.5)
+        lbl_nota.add_css_class("empty-note")
+        status_empty.set_child(lbl_nota)
+
+        self.list_audio_files.set_vexpand(True)
+        self.list_audio_files.set_placeholder(status_empty)
+
+        # Escapar '&' en el título del Grupo 3 para todos los idiomas
+        self.group_ajustes.set_title(
+            GLib.markup_escape_text(_("3. Ajustes de DVD y Audio"))
+        )
 
         self.actualizar_subtitulo_tv()
         self.on_formato_audio_changed(None, None)
@@ -129,15 +260,143 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         self.on_tipo_salida_changed(None, None)
         self.actualizar_lista_audio()
         self.validar_requisitos_dvd()
-        self.on_tipo_dvd_changed(self.combo_tipo_dvd, None)
+
+    def _actualizar_geometria_16x9(self):
+        win_w = self.get_width()
+        win_h = self.get_height()
+        if win_w <= 100 or win_h <= 100:
+            return False
+
+        if win_w < 1921:
+            # MODO 2 COLUMNAS: el ancho de columna manda la altura 16:9
+            self.col_audio.set_size_request(400, -1)
+            self.group_ajustes.set_size_request(400, -1)
+            self.group_portada.set_vexpand(False)
+            self.card_portada.set_vexpand(False)
+            self.box_preview.set_vexpand(False)
+
+            pw = self.box_preview.get_width()
+            if pw > 100:
+                target_h = int(round(pw * 9.0 / 16.0))
+                if target_h != self.box_preview.get_size_request()[1]:
+                    self.box_preview.set_size_request(-1, target_h)
+        else:
+            # MODO 3 COLUMNAS ULTRA-WIDE: el alto de la ventana manda el ancho 16:9
+            root_w = self.box_contenedor_raiz.get_width()
+            root_h = self.box_contenedor_raiz.get_height()
+            if root_w <= 100 or root_h <= 100:
+                return False
+
+            gp_h = self.group_portada.get_height()
+            bp_h = self.box_preview.get_height()
+            overhead = (gp_h - bp_h) if (gp_h > bp_h and bp_h > 50) else 102
+
+            avail_h = max(200, root_h - overhead)
+            ideal_center_w = int(round(avail_h * 16.0 / 9.0))
+            avail_total_w = root_w - 24
+
+            side_w = (avail_total_w - ideal_center_w) // 2
+            min_side_w = 408
+
+            if side_w >= min_side_w:
+                self.group_portada.set_vexpand(True)
+                self.card_portada.set_vexpand(True)
+                self.box_preview.set_vexpand(True)
+                self.box_preview.set_size_request(-1, 160)
+
+                if side_w != self.col_audio.get_size_request()[0]:
+                    self.col_audio.set_size_request(side_w, -1)
+                    self.group_ajustes.set_size_request(side_w, -1)
+            else:
+                side_w = min_side_w
+                max_center_w = avail_total_w - (side_w * 2)
+                capped_h = int(round(max_center_w * 9.0 / 16.0))
+
+                self.group_portada.set_vexpand(False)
+                self.card_portada.set_vexpand(False)
+                self.box_preview.set_vexpand(False)
+
+                if side_w != self.col_audio.get_size_request()[0]:
+                    self.col_audio.set_size_request(side_w, -1)
+                    self.group_ajustes.set_size_request(side_w, -1)
+                if capped_h != self.box_preview.get_size_request()[1]:
+                    self.box_preview.set_size_request(-1, capped_h)
+
+        return False
+
+    def _on_frame_tick(self, widget, frame_clock):
+        dims = (self.get_width(), self.get_height())
+        if dims != self._last_win_dims:
+            self._last_win_dims = dims
+            self._actualizar_geometria_16x9()
+        return True
+
+    def _actualizar_geometria_16x9(self):
+        win_w = self.get_width()
+        win_h = self.get_height()
+        if win_w <= 100 or win_h <= 100:
+            return
+
+        if win_w < 1921:
+            # MODO 2 COLUMNAS: calcular directo desde win_w antes de dibujar
+            self.col_audio.set_size_request(400, -1)
+            self.group_ajustes.set_size_request(400, -1)
+            self.group_portada.set_vexpand(False)
+            self.card_portada.set_vexpand(False)
+            self.box_preview.set_vexpand(False)
+
+            col_w = (win_w - 36) / 2.0  # 24px márgenes + 12px espacio central
+            if col_w > 100:
+                target_h = int(round(col_w * 9.0 / 16.0))
+                if target_h != self.box_preview.get_size_request()[1]:
+                    self.box_preview.set_size_request(-1, target_h)
+        else:
+            # MODO 3 COLUMNAS ULTRA-WIDE: el alto disponible manda el ancho 16:9
+            root_w = win_w - 24
+            curr_root_h = self.box_contenedor_raiz.get_height()
+            header_h = (win_h - curr_root_h - 24) if curr_root_h > 100 else 47
+            root_h = max(200, win_h - header_h - 24)
+
+            gp_h = self.group_portada.get_height()
+            bp_h = self.box_preview.get_height()
+            overhead = (gp_h - bp_h) if (gp_h > bp_h and bp_h > 50) else 102
+
+            avail_h = max(200, root_h - overhead)
+            ideal_center_w = int(round(avail_h * 16.0 / 9.0))
+            avail_total_w = root_w - 24
+
+            side_w = (avail_total_w - ideal_center_w) // 2
+            min_side_w = 408
+
+            if side_w >= min_side_w:
+                self.group_portada.set_vexpand(True)
+                self.card_portada.set_vexpand(True)
+                self.box_preview.set_vexpand(True)
+                self.box_preview.set_size_request(-1, 160)
+
+                if side_w != self.col_audio.get_size_request()[0]:
+                    self.col_audio.set_size_request(side_w, -1)
+                    self.group_ajustes.set_size_request(side_w, -1)
+            else:
+                side_w = min_side_w
+                max_center_w = avail_total_w - (side_w * 2)
+                capped_h = int(round(max_center_w * 9.0 / 16.0))
+
+                self.group_portada.set_vexpand(False)
+                self.card_portada.set_vexpand(False)
+                self.box_preview.set_vexpand(False)
+
+                if side_w != self.col_audio.get_size_request()[0]:
+                    self.col_audio.set_size_request(side_w, -1)
+                    self.group_ajustes.set_size_request(side_w, -1)
+                if capped_h != self.box_preview.get_size_request()[1]:
+                    self.box_preview.set_size_request(-1, capped_h)
 
     def set_audio_format_by_index(self, index):
-        """Permite a main.py cambiar dinámicamente la opción si cambia en Preferencias."""
         if self.combo_formato_audio.get_selected() != index:
             self.combo_formato_audio.set_selected(index)
 
     def setup_window_actions(self):
-        """Registra las acciones del ámbito de la ventana (win.*) para atajos."""
         action_add_audio = Gio.SimpleAction.new("add-audio", None)
         action_add_audio.connect(
             "activate", lambda a, p: self.on_add_audio_clicked(None)
@@ -167,7 +426,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         self.add_action(action_help_overlay)
 
     def on_show_help_overlay(self, action, param):
-        """Carga la interfaz desplegable desde shortcuts-dialog.ui."""
         try:
             builder = Gtk.Builder.new_from_resource(
                 "/io/github/marcopcabrera/hifidvdmaker/shortcuts-dialog.ui"
@@ -190,19 +448,11 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             return 0.0
 
         es_ac3 = self.combo_formato_audio.get_selected() == 1
-
-        # Bitrate total en kbps ajustado al motor DVDEngine:
-        # Audio: LPCM (1536 kbps) o AC3 (448 kbps)
-        # Video: Portada fija MPEG-2 (3000 kbps reales en lugar de 1200)
         bitrate_audio_kbps = 448.0 if es_ac3 else 1536.0
-        bitrate_video_kbps = 2000.0 # cambiando este valor puedo agregar mas pistas
+        bitrate_video_kbps = 2000.0
 
         bitrate_total_kbps = bitrate_audio_kbps + bitrate_video_kbps
-
-        # MB por segundo = (kbps / 8) / 1024 = kbps / 8192
         mb_por_segundo = bitrate_total_kbps / 8192.0
-
-        # Se añade un 2% de overhead por multiplexación MPEG-PS y UDF/IFO
         estimado = (duracion_total_segundos * mb_por_segundo) * 1.02
 
         return round(estimado, 1)
@@ -248,8 +498,11 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         self.btn_generar.set_sensitive(se_puede_generar)
 
     def actualizar_lista_audio(self):
-        while child := self.list_audio_files.get_first_child():
-            self.list_audio_files.remove(child)
+        tiene_pistas = len(self.audio_files) > 0
+        self.btn_clear_audio.set_visible(tiene_pistas)
+
+        while row := self.list_audio_files.get_row_at_index(0):
+            self.list_audio_files.remove(row)
 
         estimado_mb, limite_mb, porcentaje, excedido, duracion_total, es_dvd9 = (
             self.obtener_estado_disco()
@@ -301,55 +554,72 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                 parent.set_subtitle(sub_texto)
 
         if not self.audio_files:
-            empty_row = Adw.ActionRow()
-            empty_row.set_activatable(False)
-
-            box_empty = Gtk.Box(
-                orientation=Gtk.Orientation.VERTICAL, spacing=12
-            )
-            box_empty.set_halign(Gtk.Align.CENTER)
-            box_empty.set_valign(Gtk.Align.CENTER)
-            box_empty.set_margin_top(60)
-            box_empty.set_margin_bottom(60)
-
-            icon_empty = Gtk.Image.new_from_icon_name("audio-x-generic-symbolic")
-            icon_empty.set_pixel_size(96)
-            icon_empty.add_css_class("dim-label")
-            box_empty.append(icon_empty)
-
-            texto_titulo = _("No hay pistas de audio")
-            texto_subtitulo = _("Usa el botón '+' superior para agregar archivos")
-
-            lbl_title = Gtk.Label()
-            # Escapamos el texto para que caracteres como '&' no rompan el formato XML/Pango
-            titulo_seguro = GLib.markup_escape_text(texto_titulo)
-            lbl_title.set_markup(f"<b><span size='x-large'>{titulo_seguro}</span></b>")
-            box_empty.append(lbl_title)
-
-            lbl_subtitle = Gtk.Label(label=texto_subtitulo)
-            lbl_subtitle.add_css_class("dim-label")
-            box_empty.append(lbl_subtitle)
-
-            empty_row.set_child(box_empty)
-            self.list_audio_files.append(empty_row)
             return
 
+        total_pistas = len(self.audio_files)
         for index, item in enumerate(self.audio_files, start=1):
             row = Adw.ActionRow()
             nombre_archivo = os.path.basename(item["path"])
 
-            # Escapamos el título y subtítulo para soportar '&', '<', '>' etc.
             titulo_bruto = f"{index}. {nombre_archivo}"
             row.set_title(GLib.markup_escape_text(titulo_bruto))
             row.set_title_lines(1)
 
-            row.set_subtitle(GLib.markup_escape_text(item["subtitle"]))
-            row.set_subtitle_lines(1)
+            es_ac3 = self.combo_formato_audio.get_selected() == 1
+            spec = item.get("spec_str", "")
+
+            if es_ac3:
+                destino_str = "AC3 448 kbps"
+                texto_conv = f"{spec} → {destino_str}" if spec else destino_str
+                conv_markup = f"<span foreground='#62a0ea' weight='bold'>{GLib.markup_escape_text(texto_conv)}</span>"
+            else:
+                es_nativo = (
+                    item.get("sample_rate") == 48000
+                    and item.get("depth") == 16
+                    and item.get("ext") in ["FLAC", "WAV", "AIFF"]
+                )
+                if es_nativo:
+                    texto_conv = f"{spec} ({_('Nativo')})"
+                    conv_markup = f"<span foreground='#57e389' weight='bold'>{GLib.markup_escape_text(texto_conv)}</span>"
+                else:
+                    destino_str = "48 kHz / 16-bit"
+                    texto_conv = f"{spec} → {destino_str}" if spec else destino_str
+                    conv_markup = f"<span foreground='#62a0ea' weight='bold'>{GLib.markup_escape_text(texto_conv)}</span>"
+
+            meta_text = item.get("meta_text", "")
+            if meta_text:
+                linea_1 = f"<span alpha='60%'>{GLib.markup_escape_text(meta_text)}</span>"
+                row.set_subtitle(f"{linea_1}\n{conv_markup}")
+                row.set_subtitle_lines(2)
+            else:
+                row.set_subtitle(conv_markup)
+                row.set_subtitle_lines(1)
+
+            if index < total_pistas:
+                row.add_css_class("row-divider")
 
             icon_drag = Gtk.Image.new_from_icon_name("list-drag-handle-symbolic")
             icon_drag.set_pixel_size(16)
             icon_drag.add_css_class("dim-label")
             row.add_prefix(icon_drag)
+
+            box_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+            box_info.set_valign(Gtk.Align.CENTER)
+            box_info.set_halign(Gtk.Align.CENTER)
+            box_info.set_margin_end(6)
+
+            lbl_badge = Gtk.Label(label=item["ext"])
+            lbl_badge.set_halign(Gtk.Align.CENTER)
+            lbl_badge.add_css_class("format-badge")
+            box_info.append(lbl_badge)
+
+            lbl_dur = Gtk.Label(label=item.get("duration_str", "00:00"))
+            lbl_dur.set_halign(Gtk.Align.CENTER)
+            lbl_dur.add_css_class("dim-label")
+            lbl_dur.add_css_class("caption")
+            box_info.append(lbl_dur)
+
+            row.add_suffix(box_info)
 
             btn_remove = Gtk.Button.new_from_icon_name("user-trash-symbolic")
             btn_remove.set_valign(Gtk.Align.CENTER)
@@ -398,8 +668,132 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         self.actualizar_lista_audio()
         return True
 
+    def setup_drag_and_drop(self):
+        drop_audio = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        drop_audio.connect(
+            "enter",
+            lambda t, x, y: (
+                self.list_audio_files.add_css_class("drop-highlight"),
+                Gdk.DragAction.COPY,
+            )[1],
+        )
+        drop_audio.connect(
+            "leave",
+            lambda t: self.list_audio_files.remove_css_class("drop-highlight"),
+        )
+        drop_audio.connect("drop", self._on_audio_files_dropped)
+        self.list_audio_files.add_controller(drop_audio)
+
+        drop_cover = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        drop_cover.connect(
+            "enter",
+            lambda t, x, y: (
+                self.preview_stack.add_css_class("drop-highlight"),
+                Gdk.DragAction.COPY,
+            )[1],
+        )
+        drop_cover.connect(
+            "leave",
+            lambda t: self.preview_stack.remove_css_class("drop-highlight"),
+        )
+        drop_cover.connect("drop", self._on_cover_file_dropped)
+        self.preview_stack.add_controller(drop_cover)
+
+    def _obtener_rutas_drop(self, value):
+        if isinstance(value, Gdk.FileList):
+            return [f.get_path() for f in value.get_files() if f.get_path()]
+        if isinstance(value, Gio.File) and value.get_path():
+            return [value.get_path()]
+        return []
+
+    def _on_audio_files_dropped(self, drop_target, value, x, y):
+        self.list_audio_files.remove_css_class("drop-highlight")
+        rutas = self._obtener_rutas_drop(value)
+        if not rutas:
+            return False
+
+        extensiones_validas = {".wav", ".flac", ".mp3", ".ogg", ".m4a"}
+
+        def clave_natural(texto):
+            return [
+                int(t) if t.isdigit() else t.lower()
+                for t in re.split(r"(\d+)", texto)
+            ]
+
+        archivos_encontrados = []
+        for ruta in sorted(rutas, key=clave_natural):
+            if os.path.isdir(ruta):
+                for raiz, dirs, files in os.walk(ruta):
+                    dirs.sort(key=clave_natural)
+                    for nombre in sorted(files, key=clave_natural):
+                        ext = os.path.splitext(nombre)[1].lower()
+                        if ext in extensiones_validas:
+                            archivos_encontrados.append(
+                                os.path.join(raiz, nombre)
+                            )
+            elif os.path.isfile(ruta):
+                ext = os.path.splitext(ruta)[1].lower()
+                if ext in extensiones_validas:
+                    archivos_encontrados.append(ruta)
+
+        if not archivos_encontrados:
+            return False
+
+        for file_path in archivos_encontrados:
+            info_audio = self.obtener_info_audio(file_path)
+            self.audio_files.append(info_audio)
+
+        self.actualizar_lista_audio()
+        self.validar_requisitos_dvd()
+        return True
+
+    def _on_cover_file_dropped(self, drop_target, value, x, y):
+        self.preview_stack.remove_css_class("drop-highlight")
+        rutas = self._obtener_rutas_drop(value)
+        if not rutas:
+            return False
+
+        extensiones_img = {".png", ".jpg", ".jpeg", ".webp"}
+        for ruta in rutas:
+            if os.path.isfile(ruta):
+                ext = os.path.splitext(ruta)[1].lower()
+                if ext in extensiones_img:
+                    self.cover_path = ruta
+                    self.generar_preview_tv(self.cover_path)
+                    self.validar_requisitos_dvd()
+                    return True
+
+        return False
+
+    def on_clear_audio_clicked(self, button):
+        dialog = Adw.MessageDialog(
+            transient_for=self,
+            heading=_("¿Eliminar todas las pistas?"),
+            body=_("Se quitarán todas las canciones añadidas a la lista del proyecto."),
+        )
+        dialog.add_response("cancel", _("Cancelar"))
+        dialog.add_response("clear", _("Eliminar todas"))
+        dialog.set_response_appearance("clear", Adw.ResponseAppearance.DESTRUCTIVE)
+
+        def on_response(d, response):
+            d.destroy()
+            if response == "clear":
+                self.audio_files.clear()
+                self.actualizar_lista_audio()
+                self.validar_requisitos_dvd()
+
+        dialog.connect("response", on_response)
+        dialog.present()
+
+    def on_remove_cover_clicked(self, button):
+        self.cover_path = None
+        self.row_portada.set_subtitle(_("No seleccionada"))
+        self.row_portada.set_tooltip_text(None)
+        if hasattr(self, "preview_stack") and self.preview_stack:
+            self.preview_stack.set_visible_child_name("empty")
+        self.validar_requisitos_dvd()
+
     def generar_preview_tv(self, input_path):
-        """Genera la vista previa en formato 16:9 con bordes redondeados recortados mediante Cairo."""
         try:
             pixbuf_orig = GdkPixbuf.Pixbuf.new_from_file(input_path)
             ancho = pixbuf_orig.get_width()
@@ -411,7 +805,7 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             target_pixbuf = GdkPixbuf.Pixbuf.new(
                 GdkPixbuf.Colorspace.RGB, True, 8, target_w, target_h
             )
-            target_pixbuf.fill(0x1A1A1AFF)
+            target_pixbuf.fill(0x000000FF)
 
             if 1.70 <= ratio <= 1.85:
                 scaled = pixbuf_orig.scale_simple(
@@ -421,15 +815,15 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                     0, 0, target_w, target_h, target_pixbuf, 0, 0
                 )
                 estado_str = _("16:9 Ajuste perfecto")
-            elif ratio > 1.7778:
-                new_w = target_w
-                new_h = int(target_w / ratio)
+            elif ratio > 1.85:
+                new_h = target_h
+                new_w = int(target_h * ratio)
                 scaled = pixbuf_orig.scale_simple(
                     new_w, new_h, GdkPixbuf.InterpType.BILINEAR
                 )
-                offset_y = (target_h - new_h) // 2
+                crop_x = (new_w - target_w) // 2
                 scaled.copy_area(
-                    0, 0, new_w, new_h, target_pixbuf, 0, offset_y
+                    crop_x, 0, target_w, target_h, target_pixbuf, 0, 0
                 )
                 estado_str = _("Ajustado a la pantalla")
             else:
@@ -444,67 +838,20 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                 )
                 estado_str = _("Ajustado a la pantalla")
 
-            radio_esquina = 24
-            surface = cairo.ImageSurface(
-                cairo.FORMAT_ARGB32, target_w, target_h
-            )
-            cr = cairo.Context(surface)
-
-            degrees = 3.141592653589793 / 180.0
-            cr.new_sub_path()
-            cr.arc(
-                target_w - radio_esquina,
-                radio_esquina,
-                radio_esquina,
-                -90 * degrees,
-                0 * degrees,
-            )
-            cr.arc(
-                target_w - radio_esquina,
-                target_h - radio_esquina,
-                radio_esquina,
-                0 * degrees,
-                90 * degrees,
-            )
-            cr.arc(
-                radio_esquina,
-                target_h - radio_esquina,
-                radio_esquina,
-                90 * degrees,
-                180 * degrees,
-            )
-            cr.arc(
-                radio_esquina,
-                radio_esquina,
-                radio_esquina,
-                180 * degrees,
-                270 * degrees,
-            )
-            cr.close_path()
-            cr.clip()
-
-            Gdk.cairo_set_source_pixbuf(cr, target_pixbuf, 0, 0)
-            cr.paint()
-
-            rounded_pixbuf = Gdk.pixbuf_get_from_surface(
-                surface, 0, 0, target_w, target_h
-            )
-
             temp_dir = tempfile.gettempdir()
             self.temp_preview_path = os.path.join(
                 temp_dir, "hifi_dvd_preview.png"
             )
-            rounded_pixbuf.savev(self.temp_preview_path, "png", [], [])
+            target_pixbuf.savev(self.temp_preview_path, "png", [], [])
 
-            texture = Gdk.Texture.new_for_pixbuf(rounded_pixbuf)
+            texture = Gdk.Texture.new_for_pixbuf(target_pixbuf)
 
-            self.img_preview.set_size_request(240, 135)
             self.img_preview.set_visible(True)
 
             if isinstance(self.img_preview, Gtk.Picture):
                 self.img_preview.set_can_shrink(True)
                 if hasattr(Gtk, "ContentFit"):
-                    self.img_preview.set_content_fit(Gtk.ContentFit.CONTAIN)
+                    self.img_preview.set_content_fit(Gtk.ContentFit.COVER)
                 self.img_preview.set_paintable(texture)
             elif isinstance(self.img_preview, Gtk.Image):
                 self.img_preview.set_from_paintable(texture)
@@ -517,14 +864,14 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             if hasattr(self, "preview_stack") and self.preview_stack:
                 self.preview_stack.set_visible_child_name("picture")
 
-            self.row_portada.set_subtitle(f"{ancho}×{alto} px • {estado_str}")
+            self.row_portada.set_subtitle(self._formatear_ruta_amigable(input_path))
+            self.row_portada.set_tooltip_text(f"{ancho}×{alto} px • {estado_str}")
 
         except Exception as e:
             import traceback
-
             traceback.print_exc()
-            print(f"Error generando preview con Cairo: {e}")
-            self.row_portada.set_subtitle(os.path.basename(input_path))
+            print(f"Error generando preview: {e}")
+            self.row_portada.set_subtitle(self._formatear_ruta_amigable(input_path))
 
     def _aplicar_carpeta_inicial_dialogo(self, dialog):
         if self.settings.get_boolean("remember-location"):
@@ -542,12 +889,17 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                 )
                 self.settings.set_string("last-folder", folder_path)
 
+    def _formatear_ruta_amigable(self, path):
+        if not path:
+            return _("No seleccionada")
+        return f"~/{os.path.basename(path)}"
+
     def on_select_cover_clicked(self, button):
         dialog = Gtk.FileDialog()
         dialog.set_title(
             _("Seleccionar Portada para el DVD (Recomendado 1024×576)")
         )
-        dialog.set_accept_label(_("Seleccionar"))  # <-- Línea añadida
+        dialog.set_accept_label(_("Seleccionar"))
         self._aplicar_carpeta_inicial_dialogo(dialog)
 
         filter_img = Gtk.FileFilter()
@@ -574,7 +926,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         dialog = Gtk.FileDialog()
         dialog.set_title(_("Seleccionar archivos de audio"))
         self._aplicar_carpeta_inicial_dialogo(dialog)
-
         dialog.set_accept_label(_("Añadir"))
 
         filter_audio = Gtk.FileFilter()
@@ -599,20 +950,11 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             files = dialog.open_multiple_finish(result)
             if files and files.get_n_items() > 0:
                 self._guardar_carpeta_seleccionada(files.get_item(0))
-                rutas_existentes = [item["path"] for item in self.audio_files]
                 for i in range(files.get_n_items()):
                     file_path = files.get_item(i).get_path()
                     if file_path:
-                         subtitulo_info, duracion_seg = self.obtener_info_audio(
-                             file_path
-                         )
-                         self.audio_files.append(
-                             {
-                                 "path": file_path,
-                                 "subtitle": subtitulo_info,
-                                 "duration": duracion_seg,
-                             }
-                         )
+                        info_audio = self.obtener_info_audio(file_path)
+                        self.audio_files.append(info_audio)
 
                 self.actualizar_lista_audio()
                 self.validar_requisitos_dvd()
@@ -633,6 +975,9 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         total_segundos = 0
         artista = None
         album = None
+        sample_rate = 0
+        depth = 0
+        bitrate = 0
 
         try:
             info = discoverer.discover_uri(uri)
@@ -649,6 +994,13 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                 success, val = tags.get_string(Gst.TAG_ALBUM)
                 if success and val:
                     album = val
+
+            audio_streams = info.get_audio_streams()
+            if audio_streams:
+                stream = audio_streams[0]
+                sample_rate = stream.get_sample_rate()
+                depth = stream.get_depth()
+                bitrate = stream.get_bitrate()
         except Exception:
             pass
 
@@ -668,13 +1020,30 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             partes.append(album)
 
         texto_metadatos = " - ".join(partes)
+        meta_line = f"{texto_metadatos} • {tiempo_fmt}" if texto_metadatos else tiempo_fmt
 
-        if texto_metadatos:
-            subtitulo = f"{texto_metadatos} • {tiempo_fmt} • {ext}"
+        sr_str = f"{sample_rate / 1000.0:g} kHz" if sample_rate > 0 else ""
+
+        if ext in ["FLAC", "WAV", "AIFF", "ALAC"] and depth > 0 and sr_str:
+            spec_str = f"{sr_str} / {depth}-bit"
+        elif bitrate > 0 and sr_str:
+            spec_str = f"{sr_str} / {bitrate // 1000} kbps"
+        elif depth > 0 and sr_str:
+            spec_str = f"{sr_str} / {depth}-bit"
         else:
-            subtitulo = f"{tiempo_fmt} • {ext}"
+            spec_str = sr_str
 
-        return subtitulo, total_segundos
+        return {
+            "path": path,
+            "duration": total_segundos,
+            "duration_str": tiempo_fmt,
+            "meta_text": texto_metadatos,
+            "meta_line": meta_line,
+            "ext": ext,
+            "sample_rate": sample_rate,
+            "depth": depth,
+            "spec_str": spec_str,
+        }
 
     def on_sistema_tv_changed(self, combo, pspec):
         self.actualizar_subtitulo_tv()
@@ -685,7 +1054,7 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             self.combo_formato_audio.set_subtitle(_("LPCM • 48 kHz / 16-bit"))
         else:
             self.combo_formato_audio.set_subtitle(
-                _("AC3 • 448 kbps / Alta compatibilidad")
+                _("AC3 • 448 kbps (Estándar DVD)")
             )
 
         val_str = "ac3" if selected == 1 else "pcm"
@@ -718,7 +1087,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             dialog.set_accept_label(_("Guardar"))
             dialog.set_initial_name("dvd_audio.iso")
 
-            # --- CONFIGURACIÓN DEL FILTRO ISO ---
             filter_iso = Gtk.FileFilter()
             filter_iso.set_name(_("Archivos de imagen ISO (*.iso)"))
             filter_iso.add_pattern("*.iso")
@@ -730,7 +1098,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
 
             dialog.set_filters(filters)
             dialog.set_default_filter(filter_iso)
-            # ------------------------------------
 
             dialog.save(self, None, self.on_output_file_selected)
         else:
@@ -748,23 +1115,7 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             if file:
                 self._guardar_carpeta_seleccionada(file)
                 self.output_path = file.get_path()
-
-                nombre_archivo = file.get_basename()
-                parent = file.get_parent()
-                carpeta_padre = parent.get_basename() if parent else ""
-
-                es_sandbox = (
-                    carpeta_padre in ["doc", "by-app", "run", "user"]
-                    or carpeta_padre.isdigit()
-                    or (len(carpeta_padre) > 20 and " " not in carpeta_padre)
-                )
-
-                if carpeta_padre and not es_sandbox:
-                    display_path = f"~/{carpeta_padre}/{nombre_archivo}"
-                else:
-                    display_path = f"~/{nombre_archivo}"
-
-                self.row_destino.set_subtitle(display_path)
+                self.row_destino.set_subtitle(self._formatear_ruta_amigable(self.output_path))
                 self.validar_requisitos_dvd()
         except GLib.Error:
             pass
@@ -822,7 +1173,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         if getattr(self, "_cancelando", False):
             return
 
-        # Desactivar botón en el acto
         if hasattr(self, "btn_cancelar_proceso") and self.btn_cancelar_proceso:
             self.btn_cancelar_proceso.set_sensitive(False)
 
@@ -841,18 +1191,15 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         dialog.destroy()
         if response == "yes":
             self._cancelando = True
-            # Notificar al usuario visualmente mientras se limpian subprocesos
             if hasattr(self, "lbl_progreso_estado") and self.lbl_progreso_estado:
                 self.lbl_progreso_estado.set_label(_("Cancelando y limpiando..."))
 
-            # Ejecutar la detención en segundo plano para no congelar la UI
             threading.Thread(target=self.detener_proceso_y_limpiar, daemon=True).start()
         else:
             if hasattr(self, "btn_cancelar_proceso") and self.btn_cancelar_proceso:
                 self.btn_cancelar_proceso.set_sensitive(True)
 
     def detener_proceso_y_limpiar(self):
-        # 1. Cancelar en el motor
         if hasattr(self, "current_engine") and self.current_engine:
             if hasattr(self.current_engine, "cancel"):
                 try:
@@ -860,7 +1207,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                 except Exception as e:
                     print(f"Error al cancelar motor: {e}")
 
-        # 2. Eliminar ISO inconclusa
         if self.output_path:
             output_real = os.path.expanduser(self.output_path)
             try:
@@ -869,7 +1215,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             except Exception:
                 pass
 
-        # 3. Eliminar carpetas temporales
         posibles_rutas = [os.path.join(os.getcwd(), "DVD_FINAL")]
         if self.output_path:
             output_real = os.path.expanduser(self.output_path)
@@ -883,7 +1228,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             except Exception:
                 pass
 
-        # 4. Restablecer UI en el hilo principal
         def _restaurar_ui():
             self._cerrar_ventana_progreso()
             self.btn_generar.set_sensitive(True)
@@ -910,7 +1254,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         return True
 
     def _actualizar_progreso_modal(self, porcentaje, mensaje=""):
-        # Ignorar actualizaciones si el proceso fue cancelado
         if getattr(self, "_cancelando", False):
             return False
 
@@ -952,8 +1295,8 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         )
         normalize = self.switch_normalizar.get_active()
         is_iso = self.combo_tipo_salida.get_selected() == 0
-
         use_multithreading = self.settings.get_boolean("multithreading")
+        tipo_dvd_str = "dvd9" if self.combo_tipo_dvd.get_selected() == 1 else "dvd5"
 
         output_path_real = (
             os.path.expanduser(self.output_path) if self.output_path else None
@@ -967,12 +1310,13 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
                     normalize_audio=normalize,
                     audio_format=audio_format,
                     multithreading=use_multithreading,
+                    dvd_type=tipo_dvd_str,
                 )
                 portada = self.cover_path
 
-                def callback_motor(mensaje, porcentaje):
+                def callback_motor(porcentaje, mensaje):
                     GLib.idle_add(
-                        self._actualizar_progreso_modal, mensaje, porcentaje
+                        self._actualizar_progreso_modal, porcentaje, mensaje
                     )
 
                 self.current_engine.crear_dvd(
@@ -998,7 +1342,6 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
         threading.Thread(target=proceso_hilo, daemon=True).start()
 
     def _on_proceso_finalizado(self, exito, error_msg):
-        # Si fue cancelado previamente, omitir cualquier alerta de fin/error
         if getattr(self, "_cancelando", False):
             return False
 
@@ -1023,14 +1366,12 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
             else f"{_('Ocurrió un error al procesar el DVD:')}\n{error_msg}"
         )
 
-        dialog = Gtk.MessageDialog(
+        dialog = Adw.MessageDialog(
             transient_for=self,
-            modal=True,
-            message_type=Gtk.MessageType.INFO if exito else Gtk.MessageType.ERROR,
-            buttons=Gtk.ButtonsType.OK,
-            text=mensaje_principal,
-            secondary_text=mensaje_secundario,
+            heading=mensaje_principal,
+            body=mensaje_secundario,
         )
+        dialog.add_response("ok", _("Aceptar"))
         dialog.connect("response", lambda d, r: d.destroy())
         dialog.present()
         return False
