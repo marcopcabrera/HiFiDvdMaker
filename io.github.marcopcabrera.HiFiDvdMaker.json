@@ -1,16 +1,14 @@
 {
     "app-id" : "io.github.marcopcabrera.HiFiDvdMaker",
     "runtime" : "org.gnome.Platform",
-    "runtime-version" : "46",
+    "runtime-version" : "49",
     "sdk" : "org.gnome.Sdk",
     "command" : "hifidvdmaker",
-    "separate-locales": false,
     "finish-args" : [
         "--share=ipc",
         "--socket=fallback-x11",
         "--socket=wayland",
-        "--device=dri",
-        "--filesystem=home"
+        "--device=dri"
     ],
     "cleanup" : [
         "/include",
@@ -68,13 +66,20 @@
             "buildsystem" : "cmake",
             "config-opts" : [
                 "-DCMAKE_INSTALL_PREFIX=/app",
-                "-DCMAKE_C_FLAGS=-fcommon"
+                "-DCMAKE_C_FLAGS=-fcommon -std=gnu89 -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion",
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
             ],
             "sources" : [
                 {
                     "type" : "archive",
                     "url" : "https://deb.debian.org/debian/pool/main/c/cdrkit/cdrkit_1.1.11.orig.tar.gz",
                     "sha256" : "d1c030756ecc182defee9fe885638c1785d35a2c2a297b4604c0e0dcc78e47da"
+                },
+                {
+                    "type" : "shell",
+                    "commands" : [
+                        "sed -i '1i cmake_minimum_required(VERSION 3.5)' CMakeLists.txt"
+                    ]
                 }
             ]
         },
@@ -84,8 +89,10 @@
             "buildsystem" : "meson",
             "sources" : [
                 {
-                    "type" : "dir",
-                    "path" : "."
+                    "type" : "git",
+                    "url" : "https://github.com/marcopcabrera/HiFiDvdMaker.git",
+                    "tag" : "v0.1.3",
+                    "commit" : "d2146010637dcb276754c347c6880821dcb25b25"
                 }
             ]
         }

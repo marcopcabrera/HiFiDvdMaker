@@ -5,8 +5,7 @@ import locale
 import os
 import sys
 
-# --- FORZAR VISTA PREVIA ADAPTATIVA DE LIBADWAITA ---
-os.environ["ADW_DEBUG_ADAPTIVE_PREVIEW"] = "1"
+
 
 # --- 1. IMPORTACIONES CRÍTICAS DE GI ---
 import gi
@@ -73,10 +72,10 @@ LOCALE_DIR = (
 # Binding para C (GTK4 / Libadwaita / GtkBuilder traducen mediante esto)
 try:
     libc = ctypes.CDLL(None)
-    for domain in [b'libadwaita', b'gtk40', APP_NAME.encode('utf-8')]:
-        libc.bindtextdomain(domain, LOCALE_DIR.encode('utf-8'))
-        libc.bind_textdomain_codeset(domain, b'UTF-8')
-    libc.textdomain(APP_NAME.encode('utf-8'))
+    domain = APP_NAME.encode('utf-8')
+    libc.bindtextdomain(domain, LOCALE_DIR.encode('utf-8'))
+    libc.bindtextdomain_codeset(domain, b'UTF-8')
+    libc.textdomain(domain)
     if saved_lang and saved_lang != 'system':
         libc.setenv(b'LANGUAGE', saved_lang.encode('utf-8'), 1)
 except Exception:

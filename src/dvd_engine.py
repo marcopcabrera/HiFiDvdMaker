@@ -168,9 +168,12 @@ class DVDEngine:
         self.audio_format = str(audio_format).lower()  # "pcm" o "ac3"
         self.multithreading = multithreading
         self.dvd_type = dvd_type.lower()  # "dvd5" o "dvd9"
-        self.log_file = os.path.join(
-            os.path.expanduser("~"), "dvd_process_error.log"
+        self.cache_dir = os.path.join(
+            os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")),
+            "hifidvdmaker",
         )
+        os.makedirs(self.cache_dir, exist_ok=True)
+        self.log_file = os.path.join(self.cache_dir, "dvd_process_error.log")
 
         # Control de cancelación
         self.is_cancelled = False
@@ -695,11 +698,7 @@ class DVDEngine:
         raw_label = os.path.splitext(os.path.basename(output_iso))[0]
         vol_label = re.sub(r"[^A-Za-z0-9_]", "_", raw_label)[:32] or "HIFI_DVD"
 
-        if os.path.exists(output_iso):
-            try:
-                os.remove(output_iso)
-            except OSError:
-                pass
+
 
         iso_tool = self._obtener_herramienta_iso()
         if not iso_tool:
@@ -774,9 +773,8 @@ class DVDEngine:
             except OSError:
                 pass
 
-        base_cache = os.path.expanduser("~/.cache/hifidvdmaker")
-        os.makedirs(base_cache, exist_ok=True)
-        temp_dir = tempfile.mkdtemp(prefix="hifi_dvd_engine_", dir=base_cache)
+        os.makedirs(self.cache_dir, exist_ok=True)
+        temp_dir = tempfile.mkdtemp(prefix="hifi_dvd_engine_", dir=self.cache_dir)
 
         try:
             if progress_callback:

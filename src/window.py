@@ -795,56 +795,68 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
 
     def generar_preview_tv(self, input_path):
         try:
-            pixbuf_orig = GdkPixbuf.Pixbuf.new_from_file(input_path)
-            ancho = pixbuf_orig.get_width()
-            alto = pixbuf_orig.get_height()
-            ratio = ancho / alto
+            import subprocess
 
-            target_w, target_h = 1024, 576
-
-            target_pixbuf = GdkPixbuf.Pixbuf.new(
-                GdkPixbuf.Colorspace.RGB, True, 8, target_w, target_h
+            # Obtener dimensiones reales con ffprobe (sin depender de glycin)
+            ancho, alto = 1024, 576
+            probe = subprocess.run(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "v:0",
+                    "-show_entries",
+                    "stream=width,height",
+                    "-of",
+                    "csv=p=0:s=x",
+                    input_path,
+                ],
+                capture_output=True,
+                text=True,
             )
-            target_pixbuf.fill(0x000000FF)
+            if probe.returncode == 0 and "x" in probe.stdout:
+                w_str, h_str = probe.stdout.strip().splitlines()[0].split("x")
+                ancho, alto = int(w_str), int(h_str)
+
+            ratio = ancho / alto if alto > 0 else (16.0 / 9.0)
 
             if 1.70 <= ratio <= 1.85:
-                scaled = pixbuf_orig.scale_simple(
-                    target_w, target_h, GdkPixbuf.InterpType.BILINEAR
-                )
-                scaled.copy_area(
-                    0, 0, target_w, target_h, target_pixbuf, 0, 0
-                )
+                vf = "scale=1024:576:flags=lanczos"
                 estado_str = _("16:9 Ajuste perfecto")
             elif ratio > 1.85:
-                new_h = target_h
-                new_w = int(target_h * ratio)
-                scaled = pixbuf_orig.scale_simple(
-                    new_w, new_h, GdkPixbuf.InterpType.BILINEAR
-                )
-                crop_x = (new_w - target_w) // 2
-                scaled.copy_area(
-                    crop_x, 0, target_w, target_h, target_pixbuf, 0, 0
-                )
+                vf = "scale=-1:576:flags=lanczos,crop=1024:576:(iw-1024)/2:0"
                 estado_str = _("Ajustado a la pantalla")
             else:
-                new_h = target_h
-                new_w = int(target_h * ratio)
-                scaled = pixbuf_orig.scale_simple(
-                    new_w, new_h, GdkPixbuf.InterpType.BILINEAR
-                )
-                offset_x = (target_w - new_w) // 2
-                scaled.copy_area(
-                    0, 0, new_w, new_h, target_pixbuf, offset_x, 0
-                )
+                vf = "scale=1024:576:force_original_aspect_ratio=decrease:flags=lanczos,pad=1024:576:(ow-iw)/2:(oh-ih)/2:black"
                 estado_str = _("Ajustado a la pantalla")
 
             temp_dir = tempfile.gettempdir()
             self.temp_preview_path = os.path.join(
                 temp_dir, "hifi_dvd_preview.png"
             )
-            target_pixbuf.savev(self.temp_preview_path, "png", [], [])
 
-            texture = Gdk.Texture.new_for_pixbuf(target_pixbuf)
+            res = subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-nostdin",
+                    "-i",
+                    input_path,
+                    "-vf",
+                    vf,
+                    "-frames:v",
+                    "1",
+                    self.temp_preview_path,
+                ],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode != 0:
+                raise RuntimeError(res.stderr.strip())
+
+            # Cargar el PNG nativamente con GTK4 (evita GdkPixbuf/glycin)
+            texture = Gdk.Texture.new_from_filename(self.temp_preview_path)
 
             self.img_preview.set_visible(True)
 
@@ -876,14 +888,18 @@ class HiFiDvdMakerWindow(Adw.ApplicationWindow):
     def _aplicar_carpeta_inicial_dialogo(self, dialog):
         if self.settings.get_boolean("remember-location"):
             last_folder = self.settings.get_string("last-folder")
-            if last_folder and os.path.exists(last_folder):
+            if (
+                last_folder
+                and not last_folder.startswith("/run/user/")
+                and os.path.exists(last_folder)
+            ):
                 folder_file = Gio.File.new_for_path(last_folder)
                 dialog.set_initial_folder(folder_file)
 
     def _guardar_carpeta_seleccionada(self, file_or_folder):
         if self.settings.get_boolean("remember-location") and file_or_folder:
             path = file_or_folder.get_path()
-            if path:
+            if path and not path.startswith("/run/user/"):
                 folder_path = (
                     path if os.path.isdir(path) else os.path.dirname(path)
                 )
