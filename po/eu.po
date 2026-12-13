@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hifidvdmaker\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 23:30+0200\n"
-"PO-Revision-Date: 2026-10-01 05:48+0200\n"
+"POT-Creation-Date: 2026-12-13 07:04+0100\n"
+"PO-Revision-Date: 2026-12-13 07:15+0100\n"
 "Last-Translator: Gemini AI\n"
 "Language-Team: Basque\n"
 "Language: eu\n"
@@ -21,67 +21,94 @@ msgid "HiFi DVD Maker"
 msgstr "HiFi DVD Maker"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.desktop.in:9
-msgid "Audio;DVD;Grabador;Grabadora;GTK;"
+msgid "Audio;DVD;Burner;GTK;"
 msgstr "Audioa;DVD;Grabagailua;GTK;"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:8
-msgid "Crea DVDs de audio de alta fidelidad a partir de tu colección de música"
+msgid "Create high-fidelity audio DVDs from your music collection"
 msgstr "Sortu kalitate handiko audio DVDak zure musika bildumatik"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:11
 msgid ""
-"HiFi DVD Maker es una aplicación moderna basada en GTK4 / Libadwaita diseñada para Linux "
-"que permite autorizar y crear fácilmente DVDs de audio de alta fidelidad con portadas personalizadas "
-"para tu compilación musical, listos para grabar en formato físico o reproducir directamente."
+"HiFi DVD Maker is a modern GTK4 / Libadwaita application designed for Linux "
+"to easily author and create high-fidelity audio DVDs with custom cover art "
+"for your music compilation, ready to burn to physical media or play directly."
 msgstr ""
-"HiFi DVD Maker GTK4 / Libadwaita-n oinarritutako Linuxerako aplikazio modernoa da, "
-"zure musikarentzat azal pertsonalizatuekin kalitate handiko audio DVDak "
-"erraz sortzeko eta zuzenean erreproduzitzeko edo grabatzeko gaitasuna duena."
+"HiFi DVD Maker GTK4 / Libadwaita-n oinarritutako Linuxerako aplikazio "
+"modernoa da, zure musika-bildumarako azal pertsonalizatuekin kalitate handiko "
+"audio DVDak erraz sortzeko eta zuzenean erreproduzitzeko edo grabatzeko "
+"gaitasuna duena."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:14
-msgid "Las características principales incluyen:"
+msgid "Key features include:"
 msgstr "Ezaugarri nagusiak honako hauek dira:"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:18
 msgid ""
-"Soporte de audio de alta fidelidad: Autoría de DVDs de audio sin compresión con calidad de CD (LPCM)."
+"High-Fidelity Audio Support: Author uncompressed, CD-quality (LPCM) audio "
+"DVDs."
 msgstr ""
-"Kalitate handiko audioa: Konpresiorik gabeko audio DVDak CD kalitatearekin (LPCM)."
+"Kalitate handiko audioa: Konpresiorik gabeko audio DVDak CD kalitatearekin "
+"(LPCM)."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:19
-msgid "Opción de compresión AC3: Soporte de codificación opcional Dolby Digital (AC3)."
-msgstr "AC3 konpresio aukera: Dolby Digital (AC3) kodetzeko aukera."
+msgid ""
+"AC3 Compression Option: Optional high-compatibility AC3 encoding support."
+msgstr ""
+"AC3 konpresio-aukera: Bateragarritasun handiko AC3 kodetze-aukera hautazkoa."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:20
 msgid ""
-"Múltiples formatos de salida: Exporta como ISO o estructura VIDEO_TS, lista para grabar en un disco DVD."
+"Multiple Output Formats: Export as ISO or VIDEO_TS structure, ready to burn "
+"to a DVD disc."
 msgstr ""
-"Irteera formatu anitzak: Eksportatu ISO edo VIDEO_TS gisa, DVDan grabatzeko prest."
+"Irteera-formatu anitzak: Esportatu ISO edo VIDEO_TS egitura gisa, DVDan "
+"grabatzeko prest."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:21
 msgid ""
-"Navegación de DVD estándar: Genera pistas y capítulos de DVD estándar para reproductores de DVD domésticos o de coche."
+"Standalone DVD Navigation: Generates standard DVD tracks and chapters for "
+"home or car DVD players."
 msgstr ""
-"DVD nabigazio estandarra: Etxeko zein autoko DVD erreproduzitzaileentzako pistak sortzen ditu."
+"DVD nabigazio estandarra: Etxeko zein autoko DVD erreproduzitzaileentzako "
+"pista eta kapitulu estandarrak sortzen ditu."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:22
-msgid "Portada de la compilación: Muestra portadas personalizadas en pantalla."
+msgid "Compilation Cover Art: Display custom cover art on screen."
 msgstr "Bildumaren azala: Erakutsi azal pertsonalizatuak pantailan."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:23
-msgid "Soporte multilingüe: Disponible en 12 idiomas."
+msgid "Multilingual Support: Available in 12 languages."
 msgstr "Hizkuntza anitzeko laguntza: 12 hizkuntzatan eskuragarri."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:28
 msgid "Marco P. Cabrera"
 msgstr "Marco P. Cabrera"
 
-#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:50
-msgid "Interfaz principal de la aplicación"
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:54
+msgid "Main application interface"
 msgstr "Aplikazioaren interfaze nagusia"
 
-#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:58
-msgid "Lanzamiento público inicial."
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:63
+msgid ""
+"Redesigned unified card UI, responsive 3-column ultra-wide layout, folder "
+"drag-and-drop, audio stream badges, and strict 16:9 cover scaling."
+msgstr ""
+"Txartel bakarreko interfaze birmoldatua, 3 zutabeko diseinu ultra-zabal "
+"moldagarria, karpetak arrastatu eta jaregitea, audio-formatuen bereizgarriak "
+"eta azalaren 16:9 eskala zorrotza."
+
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:68
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:82
+msgid "Fix in-app language switching when installed from Flatpak/Flathub."
+msgstr ""
+"Aplikazio barruko hizkuntza-aldaketa zuzentzen du Flatpak/Flathub bidez "
+"instalatzean."
+
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:73
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:87
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:95
+msgid "Initial public release."
 msgstr "Hasierako bertsio publikoa."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:7
@@ -91,14 +118,15 @@ msgstr "Interfazearen hizkuntza"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:8
 msgid ""
-"Código del idioma (ej. 'es', 'de', 'ja') or 'system' para usar el del sistema "
+"Código del idioma (ej. 'es', 'de', 'ja') o 'system' para usar el del sistema "
 "operativo."
 msgstr ""
-"Hizkuntza kodea (adib. 'eu', 'es', 'de') edo 'system' sistemarena erabiltzeko."
+"Hizkuntza-kodea (adib. 'eu', 'es', 'de') edo 'system' sistema eragilearena "
+"erabiltzeko."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:13
 msgid "Formato de audio predeterminado"
-msgstr "Nabaritutako audio formatua"
+msgstr "Audio-formatu lehenetsia"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:18
 #: src/preferences-dialog.ui:60
@@ -119,122 +147,169 @@ msgstr "Jakinarazi amaitzean"
 msgid "Última carpeta de origen o destino"
 msgstr "Jatorrizko edo helmugako azken karpeta"
 
-#: src/window.py:177 src/window.ui:386 src/shortcuts-dialog.ui:4
+#: src/main.py:151
+msgid "Dirección e integración del proyecto"
+msgstr "Proiektuaren zuzendaritza eta integrazioa"
+
+#: src/main.py:153
+msgid "Diseño UX/UI"
+msgstr "UX/UI diseinua"
+
+#: src/main.py:159
+msgid "Asistencia técnica"
+msgstr "Laguntza teknikoa"
+
+#: src/main.py:159
+msgid "Motor de código IA"
+msgstr "AA kode-motorra"
+
+#: src/window.py:233
+msgid "No hay pistas de audio"
+msgstr "Ez dago audio-pistarik"
+
+#: src/window.py:234
+msgid "Usa el botón '+' superior para agregar archivos"
+msgstr "Erabili goiko '+' botoia fitxategiak gehitzeko"
+
+#: src/window.py:240
+msgid ""
+"Se recomienda FLAC o WAV sin pérdidas.\n"
+"Los archivos comprimidos (MP3, OGG, M4A)\n"
+"no mejorarán su calidad original."
+msgstr ""
+"Galerarik gabeko FLAC edo WAV gomendatzen da.\n"
+"Konprimitutako fitxategiek (MP3, OGG, M4A)\n"
+"ez dute jatorrizko kalitatea hobetuko."
+
+#: src/window.py:254 src/window.ui:314
+msgid "3. Ajustes de DVD y Audio"
+msgstr "3. DVD eta Audio ezarpenak"
+
+#: src/window.py:435 src/window.ui:516 src/shortcuts-dialog.ui:4
 #: src/shortcuts-dialog.ui:9
 msgid "Atajos de teclado"
 msgstr "Laster-bideak"
 
-#: src/window.py:185 src/window.ui:137 src/window.ui:348
+#: src/window.py:443 src/window.py:790 src/window.py:894 src/window.ui:218
+#: src/window.ui:458
 msgid "No seleccionada"
 msgstr "Hautatu gabea"
 
-#: src/window.py:291
+#: src/window.py:544
 #, python-brace-format
-msgid "{peso} / {limite} ({porcentaje}%) — ⚠ Excede la capacidad!"
-msgstr "{peso} / {limite} ({porcentaje}%) — ⚠ Edukiera gaindituta!"
+msgid "{peso} / {limite} ({porcentaje}%) — ⚠️ Excede la capacidad!"
+msgstr "{peso} / {limite} ({porcentaje}%) — ⚠️ Edukiera gaindituta!"
 
-#: src/window.py:298
+#: src/window.py:551
 #, python-brace-format
 msgid "{peso} / {limite} ({porcentaje}%) — Duración: {tiempo}"
 msgstr "{peso} / {limite} ({porcentaje}%) — Iraupena: {tiempo}"
 
-#: src/window.py:320 src/window.ui:107
-msgid "No hay pistas de audio"
-msgstr "Ez dago audio pistarik"
-
-#: src/window.py:321 src/window.ui:108
-msgid "Usa el botón '+' superior para agregar archivos"
-msgstr "Erabili goiko '+' botoia fitxategiak gehitzeko"
-
-#: src/window.py:423
-msgid "16:9 Ajuste perfecto"
-msgstr "16:9 Doitze ezin hobea"
-
-#: src/window.py:434 src/window.py:445
-msgid "Ajustado a la pantalla"
-msgstr "Pantailara doituta"
-
-#: src/window.py:548
-msgid "Seleccionar Portada para el DVD (Recomendado 1024×576)"
-msgstr "Hautatu DVDaren azala (Gomendatua: 1024×576)"
-
-#: src/window.py:550 src/window.py:738
-msgid "Seleccionar"
-msgstr "Hautatu"
-
-#: src/window.py:554
-msgid "Imágenes (*.png, *.jpg, *.jpeg, *.webp)"
-msgstr "Irudiak (*.png, *.jpg, *.jpeg, *.webp)"
-
-#: src/window.py:575
-msgid "Seleccionar archivos de audio"
-msgstr "Hautatu audio fitxategiak"
-
-#: src/window.py:578
-msgid "Añadir"
-msgstr "Gehitu"
-
 #: src/window.py:582
-msgid "Archivos de audio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
-msgstr "Audio fitxategiak (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+msgid "Nativo"
+msgstr "Jatorrizkoa"
 
-#: src/window.py:685 src/window.ui:271
-msgid "LPCM • 48 kHz / 16-bit"
-msgstr "LPCM • 48 kHz / 16-bit"
+#: src/window.py:771
+msgid "¿Eliminar todas las pistas?"
+msgstr "Pista guztiak kendu?"
 
-#: src/window.py:688
-msgid "AC3 • 448 kbps / Alta compatibilidad"
-msgstr "AC3 • 448 kbps / Bateragarritasun handia"
+#: src/window.py:772
+msgid "Se quitarán todas las canciones añadidas a la lista del proyecto."
+msgstr "Proiektuaren zerrendara gehitutako abesti guztiak kenduko dira."
 
-#: src/window.py:699
-msgid "4.7 GB / Capa simple"
-msgstr "4.7 GB / geruza bakarra"
-
-#: src/window.py:701
-msgid "8.5 GB / Doble capa"
-msgstr "8.5 GB / geruza bikoitza"
-
-#: src/window.py:708 src/window.ui:256
-msgid "PAL (25 fps / 720x576)"
-msgstr "PAL (25 fps / 720x576)"
-
-#: src/window.py:710
-msgid "NTSC (29.97 fps / 720x480)"
-msgstr "NTSC (29.97 fps / 720x480)"
-
-#: src/window.py:717
-msgid "Guardar Imagen ISO"
-msgstr "Gorde ISO irudia"
-
-#: src/window.py:718
-msgid "Guardar"
-msgstr "Gorde"
-
-#: src/window.py:723
-msgid "Archivos de imagen ISO (*.iso)"
-msgstr "ISO irudi fitxategiak (*.iso)"
-
-#: src/window.py:737
-msgid "Seleccionar Carpeta de Salida"
-msgstr "Hautatu irteera karpeta"
-
-#: src/window.py:775
-msgid "Generando DVD..."
-msgstr "DVDa sortzen..."
-
-#: src/window.py:792 src/window.py:811
-msgid "Iniciando proceso..."
-msgstr "Prozesua hasten..."
-
-#: src/window.py:801
+#: src/window.py:774 src/window.py:1152
 msgid "Cancelar"
 msgstr "Utzi"
 
-#: src/window.py:831
+#: src/window.py:775
+msgid "Eliminar todas"
+msgstr "Kendu guztiak"
+
+#: src/window.py:817
+msgid "16:9 Ajuste perfecto"
+msgstr "16:9 Doitze ezin hobea"
+
+#: src/window.py:828 src/window.py:839
+msgid "Ajustado a la pantalla"
+msgstr "Pantailara doituta"
+
+#: src/window.py:900
+msgid "Seleccionar Portada para el DVD (Recomendado 1024×576)"
+msgstr "Hautatu DVDaren azala (Gomendatua: 1024×576)"
+
+#: src/window.py:902 src/window.py:1105
+msgid "Seleccionar"
+msgstr "Hautatu"
+
+#: src/window.py:906
+msgid "Imágenes (*.png, *.jpg, *.jpeg, *.webp)"
+msgstr "Irudiak (*.png, *.jpg, *.jpeg, *.webp)"
+
+#: src/window.py:927
+msgid "Seleccionar archivos de audio"
+msgstr "Hautatu audio-fitxategiak"
+
+#: src/window.py:929
+msgid "Añadir"
+msgstr "Gehitu"
+
+#: src/window.py:933
+msgid "Archivos de audio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+msgstr "Audio-fitxategiak (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+
+#: src/window.py:1054 src/window.ui:365
+msgid "LPCM • 48 kHz / 16-bit"
+msgstr "LPCM • 48 kHz / 16-bit"
+
+#: src/window.py:1057
+msgid "AC3 • 448 kbps (Estándar DVD)"
+msgstr "AC3 • 448 kbps (DVD estandarra)"
+
+#: src/window.py:1068
+msgid "4.7 GB / Capa simple"
+msgstr "4.7 GB / Geruza bakarra"
+
+#: src/window.py:1070
+msgid "8.5 GB / Doble capa"
+msgstr "8.5 GB / Geruza bikoitza"
+
+#: src/window.py:1077 src/window.ui:347
+msgid "PAL (25 fps / 720x576)"
+msgstr "PAL (25 fps / 720x576)"
+
+#: src/window.py:1079
+msgid "NTSC (29.97 fps / 720x480)"
+msgstr "NTSC (29.97 fps / 720x480)"
+
+#: src/window.py:1086
+msgid "Guardar Imagen ISO"
+msgstr "Gorde ISO irudia"
+
+#: src/window.py:1087
+msgid "Guardar"
+msgstr "Gorde"
+
+#: src/window.py:1091
+msgid "Archivos de imagen ISO (*.iso)"
+msgstr "ISO irudi-fitxategiak (*.iso)"
+
+#: src/window.py:1104
+msgid "Seleccionar Carpeta de Salida"
+msgstr "Hautatu irteera-karpeta"
+
+#: src/window.py:1126
+msgid "Generando DVD..."
+msgstr "DVDa sortzen..."
+
+#: src/window.py:1143 src/window.py:1162
+msgid "Iniciando proceso..."
+msgstr "Prozesua hasten..."
+
+#: src/window.py:1181
 msgid "¿Cancelar proceso?"
 msgstr "Prozesua bertan behera utzi?"
 
-#: src/window.py:832
+#: src/window.py:1182
 msgid ""
 "Se detendrá la creación del DVD y se eliminarán los archivos temporales "
 "generados."
@@ -242,45 +317,49 @@ msgstr ""
 "DVDaren sorrera geldituko da eta sortutako aldi baterako fitxategiak "
 "ezabatuko dira."
 
-#: src/window.py:834
+#: src/window.py:1184
 msgid "Continuar"
 msgstr "Jarraitu"
 
-#: src/window.py:835
+#: src/window.py:1185
 msgid "Sí, cancelar"
 msgstr "Bai, utzi"
 
-#: src/window.py:846
+#: src/window.py:1195
 msgid "Cancelando y limpiando..."
-msgstr "Eztatzen eta garbitzen..."
+msgstr "Ezeztatzen eta garbitzen..."
 
-#: src/window.py:890 src/window.py:1008 src/window.ui:26
+#: src/window.py:1234 src/window.py:1351 src/window.ui:53
 msgid "Crear DVD"
 msgstr "Sortu DVDa"
 
-#: src/window.py:943
+#: src/window.py:1286
 msgid "Procesando..."
 msgstr "Prozesatzen..."
 
-#: src/window.py:1013 src/window.py:1021
+#: src/window.py:1356 src/window.py:1364
 msgid "El DVD fue generado correctamente."
 msgstr "DVDa ondo sortu da."
 
-#: src/window.py:1013
+#: src/window.py:1356
 msgid "Error:"
 msgstr "Errorea:"
 
-#: src/window.py:1019
+#: src/window.py:1362
 msgid "Proceso Completado"
 msgstr "Prozesua amaituta"
 
-#: src/window.py:1019
+#: src/window.py:1362
 msgid "Error en la Generación"
 msgstr "Errorea sortzean"
 
-#: src/window.py:1023
+#: src/window.py:1366
 msgid "Ocurrió un error al procesar el DVD:"
 msgstr "Errore bat gertatu da DVDa prozesatzean:"
+
+#: src/window.py:1374
+msgid "Aceptar"
+msgstr "Ados"
 
 #: src/dvd_engine.py:48 src/dvd_engine.py:918
 msgid "Creando disco DVD HiFi..."
@@ -293,9 +372,10 @@ msgid ""
 "Tamaño estimado: {est} | Límite disponible: {lim}.\n"
 "Sugerencia: Cambie el formato de audio a AC3 o cambie a DVD-9 de Doble Capa."
 msgstr ""
-"Edukia ({horas}h {minutos}m) {tipo} motako gehieneko edukiera baino handiagoa da.\n"
-"Garaiera estimatua: {est} | Mugagabea: {lim}.\n"
-"Iradokizuna: Aldatu audio formatua AC3ra edo erabili geruza bikoitzeko DVD-9."
+"Edukia ({horas}h {minutos}m) {tipo} motako gehieneko edukiera baino "
+"handiagoa da.\n"
+"Neurri estimatua: {est} | Eskuragarri: {lim}.\n"
+"Iradokizuna: Aldatu audio-formatua AC3ra edo erabili geruza bikoitzeko DVD-9."
 
 #: src/dvd_engine.py:316 src/dvd_engine.py:333 src/dvd_engine.py:450
 #: src/dvd_engine.py:472 src/dvd_engine.py:658
@@ -318,15 +398,17 @@ msgid "Fallo al optimizar la portada: {error}"
 msgstr "Huts egin du azala optimizatzean: {error}"
 
 #: src/dvd_engine.py:571
+#, python-brace-format
 msgid "Codificando pistas de audio ({formato})"
-msgstr "Audio pistak kodetzen ({formato})"
+msgstr "Audio-pistak kodetzen ({formato})"
 
 #: src/dvd_engine.py:653
+#, python-brace-format
 msgid ""
-"Fallo al codificar el álbum:\n"
+"Fallo al codificar el álbum continuo:\n"
 "{error}"
 msgstr ""
-"Huts egin du albuma kodetzen:\n"
+"Huts egin du album jarraitua kodetzean:\n"
 "{error}"
 
 #: src/dvd_engine.py:661
@@ -335,7 +417,7 @@ msgstr "Kapituluen jatorrizko taula idazten..."
 
 #: src/dvd_engine.py:708
 msgid "No se encontró 'genisoimage' ni 'mkisofs' real en el sistema."
-msgstr "Ez da 'genisoimage' edo 'mkisofs' aurkitu sisteman."
+msgstr "Ez da 'genisoimage' edo 'mkisofs' errealik aurkitu sisteman."
 
 #: src/dvd_engine.py:744
 #, python-brace-format
@@ -344,7 +426,7 @@ msgid ""
 "Detalle:\n"
 "{detalle}"
 msgstr ""
-"Huts egin du ISOa {herramienta}-rekin biltzean.\n"
+"Huts egin du ISOa {herramienta} erabiliz biltzean.\n"
 "Xehetasuna:\n"
 "{detalle}"
 
@@ -355,7 +437,7 @@ msgstr "Ez da azala aurkitu: {ruta}"
 
 #: src/dvd_engine.py:766 src/dvd_engine.py:885
 msgid "No se especificaron archivos de audio."
-msgstr "Ez da audio fitxategirik zehaztu."
+msgstr "Ez da audio-fitxategirik zehaztu."
 
 #: src/dvd_engine.py:783
 msgid "Optimizando imagen de portada..."
@@ -363,7 +445,7 @@ msgstr "Azalaren irudia optimizatzen..."
 
 #: src/dvd_engine.py:802
 msgid "Compilando estructura VIDEO_TS con dvdauthor..."
-msgstr "VIDEO_TS egitura biltzen dvdauthor-ekin..."
+msgstr "VIDEO_TS egitura biltzen dvdauthor erabiliz..."
 
 #: src/dvd_engine.py:828
 #, python-brace-format
@@ -386,129 +468,141 @@ msgstr "VIDEO_TS direktorioa gordetzen..."
 msgid "¡Proceso completado con éxito!"
 msgstr "Prozesua arrakastaz amaitu da!"
 
-#: src/window.ui:38
+#: src/window.ui:30
+msgid "Autoría de Audio DVD"
+msgstr "Audio DVD egiletza"
+
+#: src/window.ui:46
 msgid "Menú principal"
 msgstr "Menu nagusia"
 
-#: src/window.ui:73
+#: src/window.ui:89
 msgid "1. Archivos de Audio"
-msgstr "1. Audio fitxategiak"
+msgstr "1. Audio-fitxategiak"
 
-#: src/window.ui:74
+#: src/window.ui:90
 msgid "Formatos soportados: FLAC, WAV, MP3, OGG, M4A"
 msgstr "Onartutako formatuak: FLAC, WAV, MP3, OGG, M4A"
 
-#: src/window.ui:78
+#: src/window.ui:111
 msgid "Pistas a incluir"
 msgstr "Gehituko diren pistak"
 
-#: src/window.ui:131
+#: src/window.ui:121
+msgid "Eliminar todas las pistas"
+msgstr "Kendu pista guztiak"
+
+#: src/window.ui:134
+msgid "Añadir archivos de audio"
+msgstr "Gehitu audio-fitxategiak"
+
+#: src/window.ui:192
 msgid "2. Imagen de Portada"
 msgstr "2. Azalaren irudia"
 
-#: src/window.ui:132
+#: src/window.ui:193
 msgid "Recomendado 1024×576 px (16:9)"
 msgstr "Gomendatua: 1024×576 px (16:9)"
 
-#: src/window.ui:136
+#: src/window.ui:217
 msgid "Seleccionar carátula"
 msgstr "Hautatu azala"
 
-#: src/window.ui:140
+#: src/window.ui:222
 msgid "Buscar..."
 msgstr "Arakatu..."
 
-#: src/window.ui:181
+#: src/window.ui:258
 msgid "Sin portada seleccionada"
 msgstr "Azalik hautatu gabe"
 
-#: src/window.ui:182
+#: src/window.ui:259
 msgid "Formatos: PNG, JPG, WEBP"
 msgstr "Formatuak: PNG, JPG, WEBP"
 
-#: src/window.ui:212
-msgid "Vista previa en TV (16:9)"
-msgstr "Telebistako aurrebista (16:9)"
+#: src/window.ui:286
+msgid "Quitar portada"
+msgstr "Kendu azala"
 
-#: src/window.ui:228
-msgid "3. Ajustes de DVD y Audio"
-msgstr "3. DVD eta Audio ezarpenak"
+#: src/window.ui:315
+msgid "Norma de vídeo, opciones de volumen y soporte físico"
+msgstr "Bideo-araua, bolumen-aukerak eta euskarri fisikoa"
 
-#: src/window.ui:255
+#: src/window.ui:346
 msgid "Norma de TV"
-msgstr "Telebista araua"
+msgstr "Telebista-araua"
 
-#: src/window.ui:260
+#: src/window.ui:354
 msgid "PAL (Europa)"
 msgstr "PAL (Europa)"
 
-#: src/window.ui:261
+#: src/window.ui:355
 msgid "NTSC (América / Japón)"
 msgstr "NTSC (Amerika / Japonia)"
 
-#: src/window.ui:270
+#: src/window.ui:364
 msgid "Formato de Audio"
-msgstr "Audio formatua"
+msgstr "Audio-formatua"
 
-#: src/window.ui:275
+#: src/window.ui:372
 msgid "PCM (Sin compresión)"
 msgstr "PCM (Konpresiorik gabe)"
 
-#: src/window.ui:276 src/preferences-dialog.ui:29
-msgid "AC3 (Dolby Digital)"
-msgstr "AC3 (Dolby Digital)"
+#: src/window.ui:373 src/preferences-dialog.ui:29
+msgid "AC3 (Estándar DVD)"
+msgstr "AC3 (DVD estandarra)"
 
-#: src/window.ui:285
+#: src/window.ui:382
 msgid "Tipo de disco DVD"
-msgstr "DVD diskotukeria"
+msgstr "DVD disko-mota"
 
-#: src/window.ui:289
+#: src/window.ui:389
 msgid "DVD-5"
 msgstr "DVD-5"
 
-#: src/window.ui:290
+#: src/window.ui:390
 msgid "DVD-9"
 msgstr "DVD-9"
 
-#: src/window.ui:299
+#: src/window.ui:399
 msgid "Espacio en disco"
 msgstr "Lekua diskoan"
 
-#: src/window.ui:320
+#: src/window.ui:424
 msgid "Igualar volumen"
 msgstr "Bolumena berdindu"
 
-#: src/window.ui:321
+#: src/window.ui:425
 msgid "Evita cambios bruscos (EBU R128)"
 msgstr "Aldaketa zakarrak ekiditen ditu (EBU R128)"
 
-#: src/window.ui:333
+#: src/window.ui:440
 msgid "Formato de Salida"
-msgstr "Irteera formatua"
+msgstr "Irteera-formatua"
 
-#: src/window.ui:337
+#: src/window.ui:447
 msgid "Imagen ISO (.iso)"
 msgstr "ISO irudia (.iso)"
 
-#: src/window.ui:338
+#: src/window.ui:448
 msgid "Carpeta DVD (VIDEO_TS)"
 msgstr "DVD karpeta (VIDEO_TS)"
 
-#: src/window.ui:347
+#: src/window.ui:457
 msgid "Ubicación de Destino"
 msgstr "Helmugako kokapena"
 
-#: src/window.ui:351
+#: src/window.ui:461
 msgid "Examinar..."
 msgstr "Arakatu..."
 
-#: src/window.ui:382 src/preferences-dialog.ui:7
+#: src/window.ui:512 src/preferences-dialog.ui:7
 msgid "Preferencias"
 msgstr "Ezarpenak"
 
-#: src/window.ui:392
+#: src/window.ui:522
 msgid "Créditos"
-msgstr "Honi buruz"
+msgstr "Kredituak"
 
 #: src/shortcuts-dialog.ui:12
 msgid "Acciones Principales"
@@ -516,7 +610,7 @@ msgstr "Ekintza nagusiak"
 
 #: src/shortcuts-dialog.ui:15
 msgid "Añadir pistas de audio"
-msgstr "Gehitu audio pistak"
+msgstr "Gehitu audio-pistak"
 
 #: src/shortcuts-dialog.ui:21
 msgid "Seleccionar portada"
@@ -536,7 +630,7 @@ msgstr "Aplikazioa"
 
 #: src/shortcuts-dialog.ui:45
 msgid "Ver Atajos de teclado"
-msgstr "Ikus laster-bideak"
+msgstr "Ikusi laster-bideak"
 
 #: src/shortcuts-dialog.ui:51
 msgid "Cerrar aplicación"
@@ -544,15 +638,15 @@ msgstr "Itxi aplikazioa"
 
 #: src/preferences-dialog.ui:19
 msgid "Calidad de Audio"
-msgstr "Audio kalitatea"
+msgstr "Audio-kalitatea"
 
 #: src/preferences-dialog.ui:20
 msgid "Formato predeterminado para nuevos proyectos"
-msgstr "Proiektu berrientzako lehenetsitako formatua"
+msgstr "Proiektu berrientzako formatu lehenetsia"
 
 #: src/preferences-dialog.ui:24
 msgid "Formato predeterminado"
-msgstr "Formatua lehenetsia"
+msgstr "Formatu lehenetsia"
 
 #: src/preferences-dialog.ui:28
 msgid "PCM / LPCM (Sin compresión)"
@@ -564,7 +658,7 @@ msgstr "Sistema"
 
 #: src/preferences-dialog.ui:46
 msgid "Requiere reiniciar la aplicación para aplicarse por completo"
-msgstr "Aplikazioa berrabiaraztea eskatzen du aldaketak ezartzeko"
+msgstr "Aplikazioa berrabiaraztea eskatzen du guztiz ezartzeko"
 
 #: src/preferences-dialog.ui:61
 msgid "Abre por defecto la última carpeta utilizada al guardar"
@@ -576,19 +670,4 @@ msgstr "Bihurketa bizkortzen du prozesadorearen nukleo guztiak erabiliz"
 
 #: src/preferences-dialog.ui:75
 msgid "Envía un aviso de escritorio cuando finalice la generación"
-msgstr "Mahai-gaineko ohar bat bidaltzen du sortzea amaitzean"
-
-#~ msgid "GTK;"
-#~ msgstr "GTK;"
-
-#~ msgid "Keep the summary shorter, between 10 and 35 characters"
-#~ msgstr "Sortu kalitate handiko audio DVDak"
-
-#~ msgid "No description"
-#~ msgstr "Sortu audio DVDak erraztasunez."
-
-#~ msgid "Developer name"
-#~ msgstr "Marco P. Cabrera"
-
-#~ msgid "A caption"
-#~ msgstr "Aplikazioaren interfaze nagusia"
+msgstr "Mahaigaineko jakinarazpena bidaltzen du sortzea amaitzean"

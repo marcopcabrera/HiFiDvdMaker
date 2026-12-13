@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hifidvdmaker\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 23:30+0200\n"
-"PO-Revision-Date: 2026-10-01 05:48+0200\n"
+"POT-Creation-Date: 2026-12-13 07:04+0100\n"
+"PO-Revision-Date: 2026-12-13 07:15+0100\n"
 "Last-Translator: Gemini AI\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -21,67 +21,80 @@ msgid "HiFi DVD Maker"
 msgstr "HiFi DVD Maker"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.desktop.in:9
-msgid "Audio;DVD;Grabador;Grabadora;GTK;"
-msgstr "Audio;DVD;オーディオ;書き込み;GTK;"
+msgid "Audio;DVD;Burner;GTK;"
+msgstr "Audio;DVD;Burner;GTK;音楽;書き込み;"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:8
-msgid "Crea DVDs de audio de alta fidelidad a partir de tu colección de música"
+msgid "Create high-fidelity audio DVDs from your music collection"
 msgstr "音楽コレクションから高音質オーディオDVDを作成"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:11
 msgid ""
-"HiFi DVD Maker es una aplicación moderna basada en GTK4 / Libadwaita diseñada para Linux "
-"que permite autorizar y crear fácilmente DVDs de audio de alta fidelidad con portadas personalizadas "
-"para tu compilación musical, listos para grabar en formato físico o reproducir directamente."
+"HiFi DVD Maker is a modern GTK4 / Libadwaita application designed for Linux "
+"to easily author and create high-fidelity audio DVDs with custom cover art "
+"for your music compilation, ready to burn to physical media or play directly."
 msgstr ""
-"HiFi DVD Makerは、Linux向けに設計されたモダンなGTK4 / Libadwaitaアプリです。"
-"カスタムジャケット付きのハイファイ・オーディオDVDを簡単に作成し、"
-"直接再生やディスク作成が可能です。"
+"HiFi DVD Makerは、カスタムカバーアート付きの高音質オーディオDVDを簡単に作成し、"
+"ディスクへの書き込みや直接再生ができる最新のLinux向けGTK4 / Libadwaitaアプリです。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:14
-msgid "Las características principales incluyen:"
+msgid "Key features include:"
 msgstr "主な機能："
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:18
 msgid ""
-"Soporte de audio de alta fidelidad: Autoría de DVDs de audio sin compresión con calidad de CD (LPCM)."
-msgstr ""
-"ハイファイオーディオ対応: CD品質(LPCM)の非圧縮オーディオDVDを作成。"
+"High-Fidelity Audio Support: Author uncompressed, CD-quality (LPCM) audio "
+"DVDs."
+msgstr "高音質オーディオ対応：非圧縮CD品質（LPCM）のオーディオDVDを作成。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:19
-msgid "Opción de compresión AC3: Soporte de codificación opcional Dolby Digital (AC3)."
-msgstr "AC3圧縮オプション: Dolby Digital(AC3)エンコードに対応。"
+msgid ""
+"AC3 Compression Option: Optional high-compatibility AC3 encoding support."
+msgstr "AC3圧縮オプション：互換性の高いAC3エンコードに対応。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:20
 msgid ""
-"Múltiples formatos de salida: Exporta como ISO o estructura VIDEO_TS, lista para grabar en un disco DVD."
-msgstr ""
-"多様な出力形式: ISO画像またはVIDEO_TSフォルダ形式で書き出し可能。"
+"Multiple Output Formats: Export as ISO or VIDEO_TS structure, ready to burn "
+"to a DVD disc."
+msgstr "多彩な出力形式：ISOまたはVIDEO_TS形式で出力可能。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:21
 msgid ""
-"Navegación de DVD estándar: Genera pistas y capítulos de DVD estándar para reproductores de DVD domésticos o de coche."
-msgstr ""
-"標準DVDナビゲーション: 家電や車載プレーヤー向けのトラックとチャプターを生成。"
+"Standalone DVD Navigation: Generates standard DVD tracks and chapters for "
+"home or car DVD players."
+msgstr "DVDナビゲーション：家庭用や車載プレーヤー向けの標準トラック・チャプターを生成。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:22
-msgid "Portada de la compilación: Muestra portadas personalizadas en pantalla."
-msgstr "コンピレーション画像: 画面上にカスタムジャケットを表示。"
+msgid "Compilation Cover Art: Display custom cover art on screen."
+msgstr "カスタムカバーアート：画面にお好みのジャケット画像を表示。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:23
-msgid "Soporte multilingüe: Disponible en 12 idiomas."
-msgstr "多言語対応: 12言語に対応。"
+msgid "Multilingual Support: Available in 12 languages."
+msgstr "多言語対応：12言語に対応。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:28
 msgid "Marco P. Cabrera"
 msgstr "Marco P. Cabrera"
 
-#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:50
-msgid "Interfaz principal de la aplicación"
-msgstr "アプリのメイン画面"
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:54
+msgid "Main application interface"
+msgstr "メイン画面"
 
-#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:58
-msgid "Lanzamiento público inicial."
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:63
+msgid ""
+"Redesigned unified card UI, responsive 3-column ultra-wide layout, folder "
+"drag-and-drop, audio stream badges, and strict 16:9 cover scaling."
+msgstr "カードUIの刷新、3列ウルトラワイド対応、フォルダD&D、音声バッジ、16:9カバー表示。"
+
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:68
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:82
+msgid "Fix in-app language switching when installed from Flatpak/Flathub."
+msgstr "Flatpak/Flathub環境でのアプリ内言語切り替えを修正。"
+
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:73
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:87
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:95
+msgid "Initial public release."
 msgstr "最初の公開リリース。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:7
@@ -93,17 +106,16 @@ msgstr "表示言語"
 msgid ""
 "Código del idioma (ej. 'es', 'de', 'ja') o 'system' para usar el del sistema "
 "operativo."
-msgstr ""
-"言語コード (例: 'ja', 'es') または OS設定を使う場合は 'system'。"
+msgstr "言語コード（例: 'ja', 'en'）またはシステム言語用の 'system'。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:13
 msgid "Formato de audio predeterminado"
-msgstr "デフォルトの音声形式"
+msgstr "既定の音声形式"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:18
 #: src/preferences-dialog.ui:60
 msgid "Recordar última ubicación"
-msgstr "最後の場所を記憶する"
+msgstr "前回の保存場所を記憶"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:23
 #: src/preferences-dialog.ui:67
@@ -113,178 +125,227 @@ msgstr "マルチスレッド処理"
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:28
 #: src/preferences-dialog.ui:74
 msgid "Notificar al completar"
-msgstr "完了時に通知する"
+msgstr "完了時に通知"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:33
 msgid "Última carpeta de origen o destino"
-msgstr "最後の元/保存先フォルダ"
+msgstr "前回の参照または保存先フォルダ"
 
-#: src/window.py:177 src/window.ui:386 src/shortcuts-dialog.ui:4
+#: src/main.py:151
+msgid "Dirección e integración del proyecto"
+msgstr "プロジェクト統括・統合"
+
+#: src/main.py:153
+msgid "Diseño UX/UI"
+msgstr "UX/UIデザイン"
+
+#: src/main.py:159
+msgid "Asistencia técnica"
+msgstr "技術支援"
+
+#: src/main.py:159
+msgid "Motor de código IA"
+msgstr "AIコードエンジン"
+
+#: src/window.py:233
+msgid "No hay pistas de audio"
+msgstr "音声トラックがありません"
+
+#: src/window.py:234
+msgid "Usa el botón '+' superior para agregar archivos"
+msgstr "上の「+」ボタンからファイルを追加してください"
+
+#: src/window.py:240
+msgid ""
+"Se recomienda FLAC o WAV sin pérdidas.\n"
+"Los archivos comprimidos (MP3, OGG, M4A)\n"
+"no mejorarán su calidad original."
+msgstr ""
+"可逆圧縮のFLACまたはWAVを推奨します。\n"
+"非可逆圧縮（MP3、OGG、M4A）は\n"
+"元の音質より向上しません。"
+
+#: src/window.py:254 src/window.ui:314
+msgid "3. Ajustes de DVD y Audio"
+msgstr "3. DVD・音声設定"
+
+#: src/window.py:435 src/window.ui:516 src/shortcuts-dialog.ui:4
 #: src/shortcuts-dialog.ui:9
 msgid "Atajos de teclado"
 msgstr "キーボードショートカット"
 
-#: src/window.py:185 src/window.ui:137 src/window.ui:348
+#: src/window.py:443 src/window.py:790 src/window.py:894 src/window.ui:218
+#: src/window.ui:458
 msgid "No seleccionada"
 msgstr "未選択"
 
-#: src/window.py:291
+#: src/window.py:544
 #, python-brace-format
-msgid "{peso} / {limite} ({porcentaje}%) — ⚠ Excede la capacidad!"
-msgstr "{peso} / {limite} ({porcentaje}%) — ⚠ 容量超過！"
+msgid "{peso} / {limite} ({porcentaje}%) — ⚠️ Excede la capacidad!"
+msgstr "{peso} / {limite} ({porcentaje}%) — ⚠️ 容量オーバー！"
 
-#: src/window.py:298
+#: src/window.py:551
 #, python-brace-format
 msgid "{peso} / {limite} ({porcentaje}%) — Duración: {tiempo}"
 msgstr "{peso} / {limite} ({porcentaje}%) — 再生時間: {tiempo}"
 
-#: src/window.py:320 src/window.ui:107
-msgid "No hay pistas de audio"
-msgstr "音声トラックがありません"
-
-#: src/window.py:321 src/window.ui:108
-msgid "Usa el botón '+' superior para agregar archivos"
-msgstr "上部の '+' ボタンでファイルを追加してください"
-
-#: src/window.py:423
-msgid "16:9 Ajuste perfecto"
-msgstr "16:9 ぴったりに調整"
-
-#: src/window.py:434 src/window.py:445
-msgid "Ajustado a la pantalla"
-msgstr "画面サイズに調整"
-
-#: src/window.py:548
-msgid "Seleccionar Portada para el DVD (Recomendado 1024×576)"
-msgstr "DVDジャケット画像を選択 (推奨: 1024×576)"
-
-#: src/window.py:550 src/window.py:738
-msgid "Seleccionar"
-msgstr "選択"
-
-#: src/window.py:554
-msgid "Imágenes (*.png, *.jpg, *.jpeg, *.webp)"
-msgstr "画像ファイル (*.png, *.jpg, *.jpeg, *.webp)"
-
-#: src/window.py:575
-msgid "Seleccionar archivos de audio"
-msgstr "音声ファイルを選択"
-
-#: src/window.py:578
-msgid "Añadir"
-msgstr "追加"
-
 #: src/window.py:582
-msgid "Archivos de audio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
-msgstr "音声ファイル (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+msgid "Nativo"
+msgstr "ネイティブ"
 
-#: src/window.py:685 src/window.ui:271
-msgid "LPCM • 48 kHz / 16-bit"
-msgstr "LPCM • 48 kHz / 16-bit"
+#: src/window.py:771
+msgid "¿Eliminar todas las pistas?"
+msgstr "すべてのトラックを削除しますか？"
 
-#: src/window.py:688
-msgid "AC3 • 448 kbps / Alta compatibilidad"
-msgstr "AC3 • 448 kbps / 高互換性"
+#: src/window.py:772
+msgid "Se quitarán todas las canciones añadidas a la lista del proyecto."
+msgstr "プロジェクトに追加されたすべての曲が一覧から削除されます。"
 
-#: src/window.py:699
-msgid "4.7 GB / Capa simple"
-msgstr "4.7 GB / 1層(片面)"
-
-#: src/window.py:701
-msgid "8.5 GB / Doble capa"
-msgstr "8.5 GB / 2層(片面)"
-
-#: src/window.py:708 src/window.ui:256
-msgid "PAL (25 fps / 720x576)"
-msgstr "PAL (25 fps / 720x576)"
-
-#: src/window.py:710
-msgid "NTSC (29.97 fps / 720x480)"
-msgstr "NTSC (29.97 fps / 720x480)"
-
-#: src/window.py:717
-msgid "Guardar Imagen ISO"
-msgstr "ISOイメージを保存"
-
-#: src/window.py:718
-msgid "Guardar"
-msgstr "保存"
-
-#: src/window.py:723
-msgid "Archivos de imagen ISO (*.iso)"
-msgstr "ISOイメージファイル (*.iso)"
-
-#: src/window.py:737
-msgid "Seleccionar Carpeta de Salida"
-msgstr "出力先フォルダを選択"
-
-#: src/window.py:775
-msgid "Generando DVD..."
-msgstr "DVDを生成中..."
-
-#: src/window.py:792 src/window.py:811
-msgid "Iniciando proceso..."
-msgstr "処理を開始中..."
-
-#: src/window.py:801
+#: src/window.py:774 src/window.py:1152
 msgid "Cancelar"
 msgstr "キャンセル"
 
-#: src/window.py:831
+#: src/window.py:775
+msgid "Eliminar todas"
+msgstr "すべて削除"
+
+#: src/window.py:817
+msgid "16:9 Ajuste perfecto"
+msgstr "16:9 最適表示"
+
+#: src/window.py:828 src/window.py:839
+msgid "Ajustado a la pantalla"
+msgstr "画面に合わせる"
+
+#: src/window.py:900
+msgid "Seleccionar Portada para el DVD (Recomendado 1024×576)"
+msgstr "DVDカバーを選択（推奨 1024×576）"
+
+#: src/window.py:902 src/window.py:1105
+msgid "Seleccionar"
+msgstr "選択"
+
+#: src/window.py:906
+msgid "Imágenes (*.png, *.jpg, *.jpeg, *.webp)"
+msgstr "画像ファイル (*.png, *.jpg, *.jpeg, *.webp)"
+
+#: src/window.py:927
+msgid "Seleccionar archivos de audio"
+msgstr "音声ファイルを選択"
+
+#: src/window.py:929
+msgid "Añadir"
+msgstr "追加"
+
+#: src/window.py:933
+msgid "Archivos de audio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+msgstr "音声ファイル (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+
+#: src/window.py:1054 src/window.ui:365
+msgid "LPCM • 48 kHz / 16-bit"
+msgstr "LPCM • 48 kHz / 16-bit"
+
+#: src/window.py:1057
+msgid "AC3 • 448 kbps (Estándar DVD)"
+msgstr "AC3 • 448 kbps (DVD標準)"
+
+#: src/window.py:1068
+msgid "4.7 GB / Capa simple"
+msgstr "4.7 GB / 1層"
+
+#: src/window.py:1070
+msgid "8.5 GB / Doble capa"
+msgstr "8.5 GB / 2層"
+
+#: src/window.py:1077 src/window.ui:347
+msgid "PAL (25 fps / 720x576)"
+msgstr "PAL (25 fps / 720x576)"
+
+#: src/window.py:1079
+msgid "NTSC (29.97 fps / 720x480)"
+msgstr "NTSC (29.97 fps / 720x480)"
+
+#: src/window.py:1086
+msgid "Guardar Imagen ISO"
+msgstr "ISOイメージを保存"
+
+#: src/window.py:1087
+msgid "Guardar"
+msgstr "保存"
+
+#: src/window.py:1091
+msgid "Archivos de imagen ISO (*.iso)"
+msgstr "ISOイメージファイル (*.iso)"
+
+#: src/window.py:1104
+msgid "Seleccionar Carpeta de Salida"
+msgstr "出力先フォルダを選択"
+
+#: src/window.py:1126
+msgid "Generando DVD..."
+msgstr "DVD作成中..."
+
+#: src/window.py:1143 src/window.py:1162
+msgid "Iniciando proceso..."
+msgstr "処理を開始しています..."
+
+#: src/window.py:1181
 msgid "¿Cancelar proceso?"
 msgstr "処理を中止しますか？"
 
-#: src/window.py:832
+#: src/window.py:1182
 msgid ""
 "Se detendrá la creación del DVD y se eliminarán los archivos temporales "
 "generados."
-msgstr ""
-"DVD作成を中止し、生成された一時ファイルを"
-"削除します。"
+msgstr "DVD作成を中止し、生成された一時ファイルを削除します。"
 
-#: src/window.py:834
+#: src/window.py:1184
 msgid "Continuar"
 msgstr "続行"
 
-#: src/window.py:835
+#: src/window.py:1185
 msgid "Sí, cancelar"
-msgstr "はい、中止します"
+msgstr "中止する"
 
-#: src/window.py:846
+#: src/window.py:1195
 msgid "Cancelando y limpiando..."
-msgstr "中止とクリーンアップ中..."
+msgstr "中止およびクリーンアップ中..."
 
-#: src/window.py:890 src/window.py:1008 src/window.ui:26
+#: src/window.py:1234 src/window.py:1351 src/window.ui:53
 msgid "Crear DVD"
-msgstr "DVDを作成"
+msgstr "DVD作成"
 
-#: src/window.py:943
+#: src/window.py:1286
 msgid "Procesando..."
 msgstr "処理中..."
 
-#: src/window.py:1013 src/window.py:1021
+#: src/window.py:1356 src/window.py:1364
 msgid "El DVD fue generado correctamente."
-msgstr "DVDが正常に生成されました。"
+msgstr "DVDが正常に作成されました。"
 
-#: src/window.py:1013
+#: src/window.py:1356
 msgid "Error:"
 msgstr "エラー:"
 
-#: src/window.py:1019
+#: src/window.py:1362
 msgid "Proceso Completado"
 msgstr "処理完了"
 
-#: src/window.py:1019
+#: src/window.py:1362
 msgid "Error en la Generación"
-msgstr "生成エラー"
+msgstr "作成エラー"
 
-#: src/window.py:1023
+#: src/window.py:1366
 msgid "Ocurrió un error al procesar el DVD:"
-msgstr "DVDの処理中にエラーが発生しました:"
+msgstr "DVD処理中にエラーが発生しました:"
+
+#: src/window.py:1374
+msgid "Aceptar"
+msgstr "OK"
 
 #: src/dvd_engine.py:48 src/dvd_engine.py:918
 msgid "Creando disco DVD HiFi..."
-msgstr "HiFi DVDディスクを作成中..."
+msgstr "HiFi DVDを作成しています..."
 
 #: src/dvd_engine.py:300
 #, python-brace-format
@@ -293,40 +354,42 @@ msgid ""
 "Tamaño estimado: {est} | Límite disponible: {lim}.\n"
 "Sugerencia: Cambie el formato de audio a AC3 o cambie a DVD-9 de Doble Capa."
 msgstr ""
-"コンテンツ ({horas}時間 {minutos}分) が {tipo} の容量を超えています。\n"
-"推定サイズ: {est} | 上限: {lim}\n"
-"ヒント: 音声形式をAC3に変更するか、2層のDVD-9に変更してください。"
+"コンテンツ（{horas}時間{minutos}分）が{tipo}の最大容量を超えています。\n"
+"推定容量: {est} | 上限: {lim}\n"
+"ヒント: AC3形式に変更するか、2層DVD-9をご使用ください。"
 
 #: src/dvd_engine.py:316 src/dvd_engine.py:333 src/dvd_engine.py:450
 #: src/dvd_engine.py:472 src/dvd_engine.py:658
 msgid "Proceso cancelado por el usuario."
-msgstr "ユーザーによって処理が取り消されました。"
+msgstr "ユーザーにより処理が中止されました。"
 
 #: src/dvd_engine.py:353
 #, python-brace-format
 msgid "Faltan herramientas necesarias en el sistema: {herramientas}"
-msgstr "必要なツールがシステムに見つかりません: {herramientas}"
+msgstr "必要なシステムツールが見つかりません: {herramientas}"
 
 #: src/dvd_engine.py:429 src/dvd_engine.py:648 src/dvd_engine.py:738
 #: src/dvd_engine.py:823
 msgid "No hay suficiente espacio libre en disco para completar la operación."
-msgstr "操作を完了するためのディスク空き容量が不足しています。"
+msgstr "処理を完了するための空き容量が不足しています。"
 
 #: src/dvd_engine.py:433
 #, python-brace-format
 msgid "Fallo al optimizar la portada: {error}"
-msgstr "ジャケットの最適化に失敗しました: {error}"
+msgstr "カバー画像の最適化に失敗しました: {error}"
 
 #: src/dvd_engine.py:571
+#, python-brace-format
 msgid "Codificando pistas de audio ({formato})"
 msgstr "音声トラックをエンコード中 ({formato})"
 
 #: src/dvd_engine.py:653
+#, python-brace-format
 msgid ""
-"Fallo al codificar el álbum:\n"
+"Fallo al codificar el álbum continuo:\n"
 "{error}"
 msgstr ""
-"アルバムのエンコードに失敗しました:\n"
+"連続アルバムのエンコードに失敗しました:\n"
 "{error}"
 
 #: src/dvd_engine.py:661
@@ -335,7 +398,7 @@ msgstr "チャプターテーブルを書き込み中..."
 
 #: src/dvd_engine.py:708
 msgid "No se encontró 'genisoimage' ni 'mkisofs' real en el sistema."
-msgstr "システムに 'genisoimage' または 'mkisofs' が見つかりません。"
+msgstr "'genisoimage' または 'mkisofs' が見つかりません。"
 
 #: src/dvd_engine.py:744
 #, python-brace-format
@@ -344,14 +407,14 @@ msgid ""
 "Detalle:\n"
 "{detalle}"
 msgstr ""
-"{herramienta} によるISO作成に失敗しました。\n"
+"{herramienta} でのISO作成に失敗しました。\n"
 "詳細:\n"
 "{detalle}"
 
 #: src/dvd_engine.py:762
 #, python-brace-format
 msgid "Portada no encontrada: {ruta}"
-msgstr "ジャケット画像が見つかりません: {ruta}"
+msgstr "カバー画像が見つかりません: {ruta}"
 
 #: src/dvd_engine.py:766 src/dvd_engine.py:885
 msgid "No se especificaron archivos de audio."
@@ -359,7 +422,7 @@ msgstr "音声ファイルが指定されていません。"
 
 #: src/dvd_engine.py:783
 msgid "Optimizando imagen de portada..."
-msgstr "ジャケット画像を最適化中..."
+msgstr "カバー画像を最適化中..."
 
 #: src/dvd_engine.py:802
 msgid "Compilando estructura VIDEO_TS con dvdauthor..."
@@ -371,12 +434,12 @@ msgid ""
 "dvdauthor falló al construir la estructura:\n"
 "{detalle}"
 msgstr ""
-"dvdauthor の構造構築に失敗しました:\n"
+"dvdauthor での構造作成に失敗しました:\n"
 "{detalle}"
 
 #: src/dvd_engine.py:834
 msgid "Generando ISO... (puede tardar unos minutos)"
-msgstr "ISOを生成中... (数分かかる場合があります)"
+msgstr "ISOを作成中...（数分かかる場合があります）"
 
 #: src/dvd_engine.py:851
 msgid "Guardando directorio VIDEO_TS..."
@@ -386,153 +449,165 @@ msgstr "VIDEO_TS フォルダを保存中..."
 msgid "¡Proceso completado con éxito!"
 msgstr "処理が正常に完了しました！"
 
-#: src/window.ui:38
+#: src/window.ui:30
+msgid "Autoría de Audio DVD"
+msgstr "オーディオDVD作成"
+
+#: src/window.ui:46
 msgid "Menú principal"
 msgstr "メインメニュー"
 
-#: src/window.ui:73
+#: src/window.ui:89
 msgid "1. Archivos de Audio"
 msgstr "1. 音声ファイル"
 
-#: src/window.ui:74
+#: src/window.ui:90
 msgid "Formatos soportados: FLAC, WAV, MP3, OGG, M4A"
-msgstr "対応フォーマット: FLAC, WAV, MP3, OGG, M4A"
+msgstr "対応形式: FLAC, WAV, MP3, OGG, M4A"
 
-#: src/window.ui:78
+#: src/window.ui:111
 msgid "Pistas a incluir"
-msgstr "追加するトラック"
+msgstr "収録トラック"
 
-#: src/window.ui:131
+#: src/window.ui:121
+msgid "Eliminar todas las pistas"
+msgstr "全トラックを削除"
+
+#: src/window.ui:134
+msgid "Añadir archivos de audio"
+msgstr "音声ファイルを追加"
+
+#: src/window.ui:192
 msgid "2. Imagen de Portada"
-msgstr "2. ジャケット画像"
+msgstr "2. カバー画像"
 
-#: src/window.ui:132
+#: src/window.ui:193
 msgid "Recomendado 1024×576 px (16:9)"
 msgstr "推奨 1024×576 px (16:9)"
 
-#: src/window.ui:136
+#: src/window.ui:217
 msgid "Seleccionar carátula"
-msgstr "ジャケットを選択"
+msgstr "ジャケット画像を選択"
 
-#: src/window.ui:140
+#: src/window.ui:222
 msgid "Buscar..."
 msgstr "参照..."
 
-#: src/window.ui:181
+#: src/window.ui:258
 msgid "Sin portada seleccionada"
-msgstr "ジャケット未選択"
+msgstr "カバー未選択"
 
-#: src/window.ui:182
+#: src/window.ui:259
 msgid "Formatos: PNG, JPG, WEBP"
-msgstr "形式: PNG, JPG, WEBP"
+msgstr "対応形式: PNG, JPG, WEBP"
 
-#: src/window.ui:212
-msgid "Vista previa en TV (16:9)"
-msgstr "TVプレビュー (16:9)"
+#: src/window.ui:286
+msgid "Quitar portada"
+msgstr "カバーを削除"
 
-#: src/window.ui:228
-msgid "3. Ajustes de DVD y Audio"
-msgstr "3. DVD/音声設定"
+#: src/window.ui:315
+msgid "Norma de vídeo, opciones de volumen y soporte físico"
+msgstr "映像方式、音量設定、およびディスクメディア"
 
-#: src/window.ui:255
+#: src/window.ui:346
 msgid "Norma de TV"
-msgstr "TV 映像方式"
+msgstr "映像方式"
 
-#: src/window.ui:260
+#: src/window.ui:354
 msgid "PAL (Europa)"
 msgstr "PAL (欧州)"
 
-#: src/window.ui:261
+#: src/window.ui:355
 msgid "NTSC (América / Japón)"
-msgstr "NTSC (北米 / 日本)"
+msgstr "NTSC (日本・北米)"
 
-#: src/window.ui:270
+#: src/window.ui:364
 msgid "Formato de Audio"
-msgstr "音声フォーマット"
+msgstr "音声形式"
 
-#: src/window.ui:275
+#: src/window.ui:372
 msgid "PCM (Sin compresión)"
 msgstr "PCM (非圧縮)"
 
-#: src/window.ui:276 src/preferences-dialog.ui:29
-msgid "AC3 (Dolby Digital)"
-msgstr "AC3 (Dolby Digital)"
+#: src/window.ui:373 src/preferences-dialog.ui:29
+msgid "AC3 (Estándar DVD)"
+msgstr "AC3 (DVD標準)"
 
-#: src/window.ui:285
+#: src/window.ui:382
 msgid "Tipo de disco DVD"
-msgstr "DVDディスクの種類"
+msgstr "DVD種類"
 
-#: src/window.ui:289
+#: src/window.ui:389
 msgid "DVD-5"
 msgstr "DVD-5"
 
-#: src/window.ui:290
+#: src/window.ui:390
 msgid "DVD-9"
 msgstr "DVD-9"
 
-#: src/window.ui:299
+#: src/window.ui:399
 msgid "Espacio en disco"
-msgstr "ディスク容量"
+msgstr "ディスク使用量"
 
-#: src/window.ui:320
+#: src/window.ui:424
 msgid "Igualar volumen"
 msgstr "音量を均一化"
 
-#: src/window.ui:321
+#: src/window.ui:425
 msgid "Evita cambios bruscos (EBU R128)"
-msgstr "急激な音量変化を防止 (EBU R128)"
+msgstr "音量の急変を防止 (EBU R128)"
 
-#: src/window.ui:333
+#: src/window.ui:440
 msgid "Formato de Salida"
 msgstr "出力形式"
 
-#: src/window.ui:337
+#: src/window.ui:447
 msgid "Imagen ISO (.iso)"
 msgstr "ISOイメージ (.iso)"
 
-#: src/window.ui:338
+#: src/window.ui:448
 msgid "Carpeta DVD (VIDEO_TS)"
 msgstr "DVDフォルダ (VIDEO_TS)"
 
-#: src/window.ui:347
+#: src/window.ui:457
 msgid "Ubicación de Destino"
-msgstr "保存先"
+msgstr "出力先"
 
-#: src/window.ui:351
+#: src/window.ui:461
 msgid "Examinar..."
 msgstr "参照..."
 
-#: src/window.ui:382 src/preferences-dialog.ui:7
+#: src/window.ui:512 src/preferences-dialog.ui:7
 msgid "Preferencias"
 msgstr "設定"
 
-#: src/window.ui:392
+#: src/window.ui:522
 msgid "Créditos"
 msgstr "情報"
 
 #: src/shortcuts-dialog.ui:12
 msgid "Acciones Principales"
-msgstr "主要アクション"
+msgstr "主な操作"
 
 #: src/shortcuts-dialog.ui:15
 msgid "Añadir pistas de audio"
-msgstr "音声トラックを追加"
+msgstr "トラックを追加"
 
 #: src/shortcuts-dialog.ui:21
 msgid "Seleccionar portada"
-msgstr "ジャケットを選択"
+msgstr "カバーを選択"
 
 #: src/shortcuts-dialog.ui:27
 msgid "Seleccionar destino"
-msgstr "保存先を選択"
+msgstr "出力先を選択"
 
 #: src/shortcuts-dialog.ui:33
 msgid "Crear DVD / ISO"
-msgstr "DVD / ISO を作成"
+msgstr "DVD / ISO作成"
 
 #: src/shortcuts-dialog.ui:42
 msgid "Aplicación"
-msgstr "アプリケーション"
+msgstr "アプリ"
 
 #: src/shortcuts-dialog.ui:45
 msgid "Ver Atajos de teclado"
@@ -544,15 +619,15 @@ msgstr "アプリを終了"
 
 #: src/preferences-dialog.ui:19
 msgid "Calidad de Audio"
-msgstr "音質"
+msgstr "音質設定"
 
 #: src/preferences-dialog.ui:20
 msgid "Formato predeterminado para nuevos proyectos"
-msgstr "新規プロジェクトのデフォルト形式"
+msgstr "新規プロジェクトの既定形式"
 
 #: src/preferences-dialog.ui:24
 msgid "Formato predeterminado"
-msgstr "デフォルト形式"
+msgstr "既定の形式"
 
 #: src/preferences-dialog.ui:28
 msgid "PCM / LPCM (Sin compresión)"
@@ -564,31 +639,16 @@ msgstr "システム"
 
 #: src/preferences-dialog.ui:46
 msgid "Requiere reiniciar la aplicación para aplicarse por completo"
-msgstr "完全適用にはアプリの再起動が必要です"
+msgstr "完全な適用のためにアプリの再起動が必要です"
 
 #: src/preferences-dialog.ui:61
 msgid "Abre por defecto la última carpeta utilizada al guardar"
-msgstr "保存時に前回使用したフォルダを開く"
+msgstr "前回の保存先フォルダを既定で開く"
 
 #: src/preferences-dialog.ui:68
 msgid "Acelera la conversión usando todos los núcleos del procesador"
-msgstr "全CPUコアを使って変換を高速化"
+msgstr "全CPUコアを使用して変換を高速化"
 
 #: src/preferences-dialog.ui:75
 msgid "Envía un aviso de escritorio cuando finalice la generación"
-msgstr "生成完了時に通知を送信"
-
-#~ msgid "GTK;"
-#~ msgstr "GTK;"
-
-#~ msgid "Keep the summary shorter, between 10 and 35 characters"
-#~ msgstr "高音質オーディオDVDを作成"
-
-#~ msgid "No description"
-#~ msgstr "高音質オーディオDVDを簡単に作成できます。"
-
-#~ msgid "Developer name"
-#~ msgstr "Marco P. Cabrera"
-
-#~ msgid "A caption"
-#~ msgstr "アプリのメイン画面"
+msgstr "作成完了時にデスクトップ通知を送信"

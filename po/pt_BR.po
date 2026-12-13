@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hifidvdmaker\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 23:30+0200\n"
-"PO-Revision-Date: 2026-10-01 05:48+0200\n"
+"POT-Creation-Date: 2026-12-13 07:04+0100\n"
+"PO-Revision-Date: 2026-12-13 07:15+0100\n"
 "Last-Translator: Gemini AI\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
@@ -21,67 +21,88 @@ msgid "HiFi DVD Maker"
 msgstr "HiFi DVD Maker"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.desktop.in:9
-msgid "Audio;DVD;Grabador;Grabadora;GTK;"
+msgid "Audio;DVD;Burner;GTK;"
 msgstr "Áudio;DVD;Gravador;Gravadora;GTK;"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:8
-msgid "Crea DVDs de audio de alta fidelidad a partir de tu colección de música"
-msgstr "Crie DVDs de áudio de alta fidelidade a partir da sua coleção de música"
+msgid "Create high-fidelity audio DVDs from your music collection"
+msgstr "Crie DVDs de áudio de alta fidelidade da sua música"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:11
 msgid ""
-"HiFi DVD Maker es una aplicación moderna basada en GTK4 / Libadwaita diseñada para Linux "
-"que permite autorizar y crear fácilmente DVDs de audio de alta fidelidad con portadas personalizadas "
-"para tu compilación musical, listos para grabar en formato físico o reproducir directamente."
+"HiFi DVD Maker is a modern GTK4 / Libadwaita application designed for Linux "
+"to easily author and create high-fidelity audio DVDs with custom cover art "
+"for your music compilation, ready to burn to physical media or play directly."
 msgstr ""
-"O HiFi DVD Maker é um aplicativo moderno em GTK4 / Libadwaita para Linux "
-"que permite criar facilmente DVDs de áudio de alta fidelidade com capas personalizadas "
-"para suas músicas, prontos para gravar ou reproduzir diretamente."
+"O HiFi DVD Maker é um aplicativo moderno GTK4 / Libadwaita para Linux que "
+"permite criar facilmente DVDs de áudio de alta fidelidade com capa "
+"personalizada, prontos para gravar ou reproduzir diretamente."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:14
-msgid "Las características principales incluyen:"
-msgstr "Os principais recursos incluem:"
+msgid "Key features include:"
+msgstr "Principais recursos:"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:18
 msgid ""
-"Soporte de audio de alta fidelidad: Autoría de DVDs de audio sin compresión con calidad de CD (LPCM)."
+"High-Fidelity Audio Support: Author uncompressed, CD-quality (LPCM) audio "
+"DVDs."
 msgstr ""
-"Áudio de alta fidelidade: Criação de DVDs de áudio sem compressão e qualidade de CD (LPCM)."
+"Áudio de alta fidelidade: criação de DVDs de áudio não compactados com "
+"qualidade de CD (LPCM)."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:19
-msgid "Opción de compresión AC3: Soporte de codificación opcional Dolby Digital (AC3)."
-msgstr "Opção de compressão AC3: Suporte a codificação opcional Dolby Digital (AC3)."
+msgid ""
+"AC3 Compression Option: Optional high-compatibility AC3 encoding support."
+msgstr "Opção AC3: suporte a codificação padrão AC3 de alta compatibilidade."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:20
 msgid ""
-"Múltiples formatos de salida: Exporta como ISO o estructura VIDEO_TS, lista para grabar en un disco DVD."
+"Multiple Output Formats: Export as ISO or VIDEO_TS structure, ready to burn "
+"to a DVD disc."
 msgstr ""
-"Múltiplos formatos de saída: Exporta como ISO ou estrutura VIDEO_TS pronta para gravar num DVD."
+"Formatos de saída: exportação como ISO ou pasta VIDEO_TS pronta para gravar."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:21
 msgid ""
-"Navegación de DVD estándar: Genera pistas y capítulos de DVD estándar para reproductores de DVD domésticos o de coche."
+"Standalone DVD Navigation: Generates standard DVD tracks and chapters for "
+"home or car DVD players."
 msgstr ""
-"Navegação de DVD padrão: Gera faixas e capítulos para reprodutores de DVD automotivos ou de mesa."
+"Navegação padrão de DVD: gera faixas e capítulos para reprodutores de mesa "
+"ou automotivos."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:22
-msgid "Portada de la compilación: Muestra portadas personalizadas en pantalla."
-msgstr "Capa da coletânea: Exibe capas personalizadas na tela."
+msgid "Compilation Cover Art: Display custom cover art on screen."
+msgstr "Capa personalizada: exibe a capa do álbum na tela."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:23
-msgid "Soporte multilingüe: Disponible en 12 idiomas."
-msgstr "Suporte multilíngue: Disponível em 12 idiomas."
+msgid "Multilingual Support: Available in 12 languages."
+msgstr "Suporte multilíngue: disponível em 12 idiomas."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:28
 msgid "Marco P. Cabrera"
 msgstr "Marco P. Cabrera"
 
-#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:50
-msgid "Interfaz principal de la aplicación"
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:54
+msgid "Main application interface"
 msgstr "Interface principal do aplicativo"
 
-#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:58
-msgid "Lanzamiento público inicial."
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:63
+msgid ""
+"Redesigned unified card UI, responsive 3-column ultra-wide layout, folder "
+"drag-and-drop, audio stream badges, and strict 16:9 cover scaling."
+msgstr ""
+"Interface unificada de cartões, layout ultra-wide de 3 colunas, arrastar "
+"pastas, emblemas de formato e proporção estrita 16:9 de capa."
+
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:68
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:82
+msgid "Fix in-app language switching when installed from Flatpak/Flathub."
+msgstr "Corrige a troca de idioma no app ao instalar via Flatpak/Flathub."
+
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:73
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:87
+#: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:95
+msgid "Initial public release."
 msgstr "Lançamento público inicial."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:7
@@ -94,7 +115,7 @@ msgid ""
 "Código del idioma (ej. 'es', 'de', 'ja') o 'system' para usar el del sistema "
 "operativo."
 msgstr ""
-"Código do idioma (ex. 'pt_BR', 'es') ou 'system' para usar o do sistema."
+"Código do idioma (ex.: 'pt_BR', 'en') ou 'system' para usar o do sistema."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:13
 msgid "Formato de audio predeterminado"
@@ -103,7 +124,7 @@ msgstr "Formato de áudio padrão"
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:18
 #: src/preferences-dialog.ui:60
 msgid "Recordar última ubicación"
-msgstr "Lembrar do último local"
+msgstr "Lembrar último local"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.gschema.xml:23
 #: src/preferences-dialog.ui:67
@@ -119,168 +140,218 @@ msgstr "Notificar ao concluir"
 msgid "Última carpeta de origen o destino"
 msgstr "Última pasta de origem ou destino"
 
-#: src/window.py:177 src/window.ui:386 src/shortcuts-dialog.ui:4
+#: src/main.py:151
+msgid "Dirección e integración del proyecto"
+msgstr "Direção e integração do projeto"
+
+#: src/main.py:153
+msgid "Diseño UX/UI"
+msgstr "Design UX/UI"
+
+#: src/main.py:159
+msgid "Asistencia técnica"
+msgstr "Assistência técnica"
+
+#: src/main.py:159
+msgid "Motor de código IA"
+msgstr "Motor de código IA"
+
+#: src/window.py:233
+msgid "No hay pistas de audio"
+msgstr "Nenhuma faixa de áudio"
+
+#: src/window.py:234
+msgid "Usa el botón '+' superior para agregar archivos"
+msgstr "Use o botão '+' acima para adicionar arquivos"
+
+#: src/window.py:240
+msgid ""
+"Se recomienda FLAC o WAV sin pérdidas.\n"
+"Los archivos comprimidos (MP3, OGG, M4A)\n"
+"no mejorarán su calidad original."
+msgstr ""
+"Recomenda-se FLAC ou WAV sem perdas.\n"
+"Arquivos compactados (MP3, OGG, M4A)\n"
+"não melhorarão sua qualidade original."
+
+#: src/window.py:254 src/window.ui:314
+msgid "3. Ajustes de DVD y Audio"
+msgstr "3. Ajustes de DVD e Áudio"
+
+#: src/window.py:435 src/window.ui:516 src/shortcuts-dialog.ui:4
 #: src/shortcuts-dialog.ui:9
 msgid "Atajos de teclado"
 msgstr "Atalhos de teclado"
 
-#: src/window.py:185 src/window.ui:137 src/window.ui:348
+#: src/window.py:443 src/window.py:790 src/window.py:894 src/window.ui:218
+#: src/window.ui:458
 msgid "No seleccionada"
-msgstr "Não selecionado"
+msgstr "Não selecionada"
 
-#: src/window.py:291
+#: src/window.py:544
 #, python-brace-format
-msgid "{peso} / {limite} ({porcentaje}%) — ⚠ Excede la capacidad!"
-msgstr "{peso} / {limite} ({porcentaje}%) — ⚠ Excede a capacidade!"
+msgid "{peso} / {limite} ({porcentaje}%) — ⚠️ Excede la capacidad!"
+msgstr "{peso} / {limite} ({porcentaje}%) — ⚠️ Excede a capacidade!"
 
-#: src/window.py:298
+#: src/window.py:551
 #, python-brace-format
 msgid "{peso} / {limite} ({porcentaje}%) — Duración: {tiempo}"
 msgstr "{peso} / {limite} ({porcentaje}%) — Duração: {tiempo}"
 
-#: src/window.py:320 src/window.ui:107
-msgid "No hay pistas de audio"
-msgstr "Sem faixas de áudio"
-
-#: src/window.py:321 src/window.ui:108
-msgid "Usa el botón '+' superior para agregar archivos"
-msgstr "Use o botão '+' no topo para adicionar arquivos"
-
-#: src/window.py:423
-msgid "16:9 Ajuste perfecto"
-msgstr "16:9 Ajuste perfeito"
-
-#: src/window.py:434 src/window.py:445
-msgid "Ajustado a la pantalla"
-msgstr "Ajustado à tela"
-
-#: src/window.py:548
-msgid "Seleccionar Portada para el DVD (Recomendado 1024×576)"
-msgstr "Selecionar Capa para o DVD (Recomendado 1024×576)"
-
-#: src/window.py:550 src/window.py:738
-msgid "Seleccionar"
-msgstr "Selecionar"
-
-#: src/window.py:554
-msgid "Imágenes (*.png, *.jpg, *.jpeg, *.webp)"
-msgstr "Imagens (*.png, *.jpg, *.jpeg, *.webp)"
-
-#: src/window.py:575
-msgid "Seleccionar archivos de audio"
-msgstr "Selecionar arquivos de áudio"
-
-#: src/window.py:578
-msgid "Añadir"
-msgstr "Adicionar"
-
 #: src/window.py:582
-msgid "Archivos de audio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
-msgstr "Arquivos de áudio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+msgid "Nativo"
+msgstr "Nativo"
 
-#: src/window.py:685 src/window.ui:271
-msgid "LPCM • 48 kHz / 16-bit"
-msgstr "LPCM • 48 kHz / 16-bit"
+#: src/window.py:771
+msgid "¿Eliminar todas las pistas?"
+msgstr "Remover todas as faixas?"
 
-#: src/window.py:688
-msgid "AC3 • 448 kbps / Alta compatibilidad"
-msgstr "AC3 • 448 kbps / Alta compatibilidade"
+#: src/window.py:772
+msgid "Se quitarán todas las canciones añadidas a la lista del proyecto."
+msgstr "Todas as músicas adicionadas à lista do projeto serão removidas."
 
-#: src/window.py:699
-msgid "4.7 GB / Capa simple"
-msgstr "4.7 GB / Camada simples"
-
-#: src/window.py:701
-msgid "8.5 GB / Doble capa"
-msgstr "8.5 GB / Camada dupla"
-
-#: src/window.py:708 src/window.ui:256
-msgid "PAL (25 fps / 720x576)"
-msgstr "PAL (25 fps / 720x576)"
-
-#: src/window.py:710
-msgid "NTSC (29.97 fps / 720x480)"
-msgstr "NTSC (29.97 fps / 720x480)"
-
-#: src/window.py:717
-msgid "Guardar Imagen ISO"
-msgstr "Salvar Imagem ISO"
-
-#: src/window.py:718
-msgid "Guardar"
-msgstr "Salvar"
-
-#: src/window.py:723
-msgid "Archivos de imagen ISO (*.iso)"
-msgstr "Arquivos de imagem ISO (*.iso)"
-
-#: src/window.py:737
-msgid "Seleccionar Carpeta de Salida"
-msgstr "Selecionar Pasta de Saída"
-
-#: src/window.py:775
-msgid "Generando DVD..."
-msgstr "Gerando DVD..."
-
-#: src/window.py:792 src/window.py:811
-msgid "Iniciando proceso..."
-msgstr "Iniciando processo..."
-
-#: src/window.py:801
+#: src/window.py:774 src/window.py:1152
 msgid "Cancelar"
 msgstr "Cancelar"
 
-#: src/window.py:831
-msgid "¿Cancelar proceso?"
-msgstr "Cancelar o processo?"
+#: src/window.py:775
+msgid "Eliminar todas"
+msgstr "Remover todas"
 
-#: src/window.py:832
+#: src/window.py:817
+msgid "16:9 Ajuste perfecto"
+msgstr "16:9 Ajuste perfeito"
+
+#: src/window.py:828 src/window.py:839
+msgid "Ajustado a la pantalla"
+msgstr "Ajustado à tela"
+
+#: src/window.py:900
+msgid "Seleccionar Portada para el DVD (Recomendado 1024×576)"
+msgstr "Selecionar capa para o DVD (Recomendado 1024×576)"
+
+#: src/window.py:902 src/window.py:1105
+msgid "Seleccionar"
+msgstr "Selecionar"
+
+#: src/window.py:906
+msgid "Imágenes (*.png, *.jpg, *.jpeg, *.webp)"
+msgstr "Imagens (*.png, *.jpg, *.jpeg, *.webp)"
+
+#: src/window.py:927
+msgid "Seleccionar archivos de audio"
+msgstr "Selecionar arquivos de áudio"
+
+#: src/window.py:929
+msgid "Añadir"
+msgstr "Adicionar"
+
+#: src/window.py:933
+msgid "Archivos de audio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+msgstr "Arquivos de áudio (*.wav, *.flac, *.mp3, *.ogg, *.m4a)"
+
+#: src/window.py:1054 src/window.ui:365
+msgid "LPCM • 48 kHz / 16-bit"
+msgstr "LPCM • 48 kHz / 16-bit"
+
+#: src/window.py:1057
+msgid "AC3 • 448 kbps (Estándar DVD)"
+msgstr "AC3 • 448 kbps (Padrão DVD)"
+
+#: src/window.py:1068
+msgid "4.7 GB / Capa simple"
+msgstr "4.7 GB / Camada simples"
+
+#: src/window.py:1070
+msgid "8.5 GB / Doble capa"
+msgstr "8.5 GB / Camada dupla"
+
+#: src/window.py:1077 src/window.ui:347
+msgid "PAL (25 fps / 720x576)"
+msgstr "PAL (25 fps / 720x576)"
+
+#: src/window.py:1079
+msgid "NTSC (29.97 fps / 720x480)"
+msgstr "NTSC (29.97 fps / 720x480)"
+
+#: src/window.py:1086
+msgid "Guardar Imagen ISO"
+msgstr "Salvar imagem ISO"
+
+#: src/window.py:1087
+msgid "Guardar"
+msgstr "Salvar"
+
+#: src/window.py:1091
+msgid "Archivos de imagen ISO (*.iso)"
+msgstr "Arquivos de imagem ISO (*.iso)"
+
+#: src/window.py:1104
+msgid "Seleccionar Carpeta de Salida"
+msgstr "Selecionar pasta de saída"
+
+#: src/window.py:1126
+msgid "Generando DVD..."
+msgstr "Gerando DVD..."
+
+#: src/window.py:1143 src/window.py:1162
+msgid "Iniciando proceso..."
+msgstr "Iniciando processo..."
+
+#: src/window.py:1181
+msgid "¿Cancelar proceso?"
+msgstr "Cancelar processo?"
+
+#: src/window.py:1182
 msgid ""
 "Se detendrá la creación del DVD y se eliminarán los archivos temporales "
 "generados."
 msgstr ""
-"A criação do DVD será interrompida e os arquivos temporários "
-"gerados serão excluídos."
+"A criação do DVD será interrompida e os arquivos temporários excluídos."
 
-#: src/window.py:834
+#: src/window.py:1184
 msgid "Continuar"
 msgstr "Continuar"
 
-#: src/window.py:835
+#: src/window.py:1185
 msgid "Sí, cancelar"
 msgstr "Sim, cancelar"
 
-#: src/window.py:846
+#: src/window.py:1195
 msgid "Cancelando y limpiando..."
 msgstr "Cancelando e limpando..."
 
-#: src/window.py:890 src/window.py:1008 src/window.ui:26
+#: src/window.py:1234 src/window.py:1351 src/window.ui:53
 msgid "Crear DVD"
 msgstr "Criar DVD"
 
-#: src/window.py:943
+#: src/window.py:1286
 msgid "Procesando..."
 msgstr "Processando..."
 
-#: src/window.py:1013 src/window.py:1021
+#: src/window.py:1356 src/window.py:1364
 msgid "El DVD fue generado correctamente."
 msgstr "O DVD foi gerado com sucesso."
 
-#: src/window.py:1013
+#: src/window.py:1356
 msgid "Error:"
 msgstr "Erro:"
 
-#: src/window.py:1019
+#: src/window.py:1362
 msgid "Proceso Completado"
-msgstr "Processo Concluído"
+msgstr "Processo concluído"
 
-#: src/window.py:1019
+#: src/window.py:1362
 msgid "Error en la Generación"
-msgstr "Erro na Geração"
+msgstr "Erro na geração"
 
-#: src/window.py:1023
+#: src/window.py:1366
 msgid "Ocurrió un error al procesar el DVD:"
 msgstr "Ocorreu um erro ao processar o DVD:"
+
+#: src/window.py:1374
+msgid "Aceptar"
+msgstr "OK"
 
 #: src/dvd_engine.py:48 src/dvd_engine.py:918
 msgid "Creando disco DVD HiFi..."
@@ -293,9 +364,9 @@ msgid ""
 "Tamaño estimado: {est} | Límite disponible: {lim}.\n"
 "Sugerencia: Cambie el formato de audio a AC3 o cambie a DVD-9 de Doble Capa."
 msgstr ""
-"O conteúdo ({horas}h {minutos}m) excede a capacidade do {tipo}.\n"
+"O conteúdo ({horas}h {minutos}m) excede a capacidade máxima do {tipo}.\n"
 "Tamanho estimado: {est} | Limite disponível: {lim}.\n"
-"Dica: Altere o formato para AC3 ou use um DVD-9 de Camada Dupla."
+"Sugestão: Mude o formato para AC3 ou use um DVD-9 de camada dupla."
 
 #: src/dvd_engine.py:316 src/dvd_engine.py:333 src/dvd_engine.py:450
 #: src/dvd_engine.py:472 src/dvd_engine.py:658
@@ -305,12 +376,12 @@ msgstr "Processo cancelado pelo usuário."
 #: src/dvd_engine.py:353
 #, python-brace-format
 msgid "Faltan herramientas necesarias en el sistema: {herramientas}"
-msgstr "Faltam ferramentas necessárias no sistema: {herramientas}"
+msgstr "Ferramentas necessárias ausentes no sistema: {herramientas}"
 
 #: src/dvd_engine.py:429 src/dvd_engine.py:648 src/dvd_engine.py:738
 #: src/dvd_engine.py:823
 msgid "No hay suficiente espacio libre en disco para completar la operación."
-msgstr "Espaço livre em disco insuficiente para concluir a operação."
+msgstr "Não há espaço livre suficiente em disco para concluir a operação."
 
 #: src/dvd_engine.py:433
 #, python-brace-format
@@ -318,24 +389,26 @@ msgid "Fallo al optimizar la portada: {error}"
 msgstr "Falha ao otimizar a capa: {error}"
 
 #: src/dvd_engine.py:571
+#, python-brace-format
 msgid "Codificando pistas de audio ({formato})"
 msgstr "Codificando faixas de áudio ({formato})"
 
 #: src/dvd_engine.py:653
+#, python-brace-format
 msgid ""
-"Fallo al codificar el álbum:\n"
+"Fallo al codificar el álbum continuo:\n"
 "{error}"
 msgstr ""
-"Falha ao codificar o álbum:\n"
+"Falha ao codificar o álbum contínuo:\n"
 "{error}"
 
 #: src/dvd_engine.py:661
 msgid "Escribiendo tabla de capítulos nativa..."
-msgstr "Escrevendo tabela de capítulos nativa..."
+msgstr "Gravando tabela de capítulos nativa..."
 
 #: src/dvd_engine.py:708
 msgid "No se encontró 'genisoimage' ni 'mkisofs' real en el sistema."
-msgstr "'genisoimage' ou 'mkisofs' não foram encontrados no sistema."
+msgstr "Nem 'genisoimage' nem 'mkisofs' real foi encontrado no sistema."
 
 #: src/dvd_engine.py:744
 #, python-brace-format
@@ -359,7 +432,7 @@ msgstr "Nenhum arquivo de áudio especificado."
 
 #: src/dvd_engine.py:783
 msgid "Optimizando imagen de portada..."
-msgstr "Otimizando imagem da capa..."
+msgstr "Otimizando imagem de capa..."
 
 #: src/dvd_engine.py:802
 msgid "Compilando estructura VIDEO_TS con dvdauthor..."
@@ -371,7 +444,7 @@ msgid ""
 "dvdauthor falló al construir la estructura:\n"
 "{detalle}"
 msgstr ""
-"dvdauthor falhou ao construir a estrutura:\n"
+"O dvdauthor falhou ao construir a estrutura:\n"
 "{detalle}"
 
 #: src/dvd_engine.py:834
@@ -380,133 +453,145 @@ msgstr "Gerando ISO... (pode levar alguns minutos)"
 
 #: src/dvd_engine.py:851
 msgid "Guardando directorio VIDEO_TS..."
-msgstr "Salvando diretório VIDEO_TS..."
+msgstr "Salvando pasta VIDEO_TS..."
 
 #: src/dvd_engine.py:863
 msgid "¡Proceso completado con éxito!"
 msgstr "Processo concluído com sucesso!"
 
-#: src/window.ui:38
+#: src/window.ui:30
+msgid "Autoría de Audio DVD"
+msgstr "Autoração de Áudio DVD"
+
+#: src/window.ui:46
 msgid "Menú principal"
 msgstr "Menu principal"
 
-#: src/window.ui:73
+#: src/window.ui:89
 msgid "1. Archivos de Audio"
 msgstr "1. Arquivos de Áudio"
 
-#: src/window.ui:74
+#: src/window.ui:90
 msgid "Formatos soportados: FLAC, WAV, MP3, OGG, M4A"
 msgstr "Formatos suportados: FLAC, WAV, MP3, OGG, M4A"
 
-#: src/window.ui:78
+#: src/window.ui:111
 msgid "Pistas a incluir"
-msgstr "Faixas a incluir"
+msgstr "Faixas para incluir"
 
-#: src/window.ui:131
+#: src/window.ui:121
+msgid "Eliminar todas las pistas"
+msgstr "Remover todas as faixas"
+
+#: src/window.ui:134
+msgid "Añadir archivos de audio"
+msgstr "Adicionar arquivos de áudio"
+
+#: src/window.ui:192
 msgid "2. Imagen de Portada"
 msgstr "2. Imagem de Capa"
 
-#: src/window.ui:132
+#: src/window.ui:193
 msgid "Recomendado 1024×576 px (16:9)"
 msgstr "Recomendado 1024×576 px (16:9)"
 
-#: src/window.ui:136
+#: src/window.ui:217
 msgid "Seleccionar carátula"
 msgstr "Selecionar capa"
 
-#: src/window.ui:140
+#: src/window.ui:222
 msgid "Buscar..."
 msgstr "Procurar..."
 
-#: src/window.ui:181
+#: src/window.ui:258
 msgid "Sin portada seleccionada"
 msgstr "Nenhuma capa selecionada"
 
-#: src/window.ui:182
+#: src/window.ui:259
 msgid "Formatos: PNG, JPG, WEBP"
 msgstr "Formatos: PNG, JPG, WEBP"
 
-#: src/window.ui:212
-msgid "Vista previa en TV (16:9)"
-msgstr "Pré-visualização na TV (16:9)"
+#: src/window.ui:286
+msgid "Quitar portada"
+msgstr "Remover capa"
 
-#: src/window.ui:228
-msgid "3. Ajustes de DVD y Audio"
-msgstr "3. Ajustes de DVD e Áudio"
+#: src/window.ui:315
+msgid "Norma de vídeo, opciones de volumen y soporte físico"
+msgstr "Padrão de vídeo, opções de volume e mídia física"
 
-#: src/window.ui:255
+#: src/window.ui:346
 msgid "Norma de TV"
 msgstr "Padrão de TV"
 
-#: src/window.ui:260
+#: src/window.ui:354
 msgid "PAL (Europa)"
 msgstr "PAL (Europa)"
 
-#: src/window.ui:261
+#: src/window.ui:355
 msgid "NTSC (América / Japón)"
 msgstr "NTSC (América / Japão)"
 
-#: src/window.ui:270
+#: src/window.ui:364
 msgid "Formato de Audio"
 msgstr "Formato de Áudio"
 
-#: src/window.ui:275
+#: src/window.ui:372
 msgid "PCM (Sin compresión)"
 msgstr "PCM (Sem compressão)"
 
-#: src/window.ui:276 src/preferences-dialog.ui:29
-msgid "AC3 (Dolby Digital)"
-msgstr "AC3 (Dolby Digital)"
+#: src/window.ui:373 src/preferences-dialog.ui:29
+msgid "AC3 (Estándar DVD)"
+msgstr "AC3 (Padrão DVD)"
 
-#: src/window.ui:285
+#: src/window.ui:382
 msgid "Tipo de disco DVD"
 msgstr "Tipo de disco DVD"
 
-#: src/window.ui:289
+#: src/window.ui:389
 msgid "DVD-5"
 msgstr "DVD-5"
 
-#: src/window.ui:290
+#: src/window.ui:390
 msgid "DVD-9"
 msgstr "DVD-9"
 
-#: src/window.ui:299
+#: src/window.ui:399
 msgid "Espacio en disco"
 msgstr "Espaço em disco"
 
-#: src/window.ui:320
+#: src/window.ui:424
 msgid "Igualar volumen"
-msgstr "Nivelar volume"
+msgstr "Equalizar volume"
 
-#: src/window.ui:321
+#: src/window.ui:425
 msgid "Evita cambios bruscos (EBU R128)"
 msgstr "Evita variações bruscas (EBU R128)"
 
-#: src/window.ui:333
+#: src/window.ui:440
 msgid "Formato de Salida"
 msgstr "Formato de Saída"
 
-#: src/window.ui:337
+#: src/window.ui:447
 msgid "Imagen ISO (.iso)"
 msgstr "Imagem ISO (.iso)"
 
-#: src/window.ui:338
+#: src/window.ui:448
 msgid "Carpeta DVD (VIDEO_TS)"
 msgstr "Pasta DVD (VIDEO_TS)"
 
-#: src/window.ui:347
+#: src/window.ui:457
 msgid "Ubicación de Destino"
 msgstr "Local de Destino"
 
-#: src/window.ui:351
+#: src/window.ui:461
 msgid "Examinar..."
 msgstr "Procurar..."
 
-#: src/window.ui:382 src/preferences-dialog.ui:7
+#: src/window.ui:512 src/preferences-dialog.ui:7
 msgid "Preferencias"
 msgstr "Preferências"
 
-#: src/window.ui:392
+#: src/window.ui:522
 msgid "Créditos"
 msgstr "Sobre"
 
@@ -564,7 +649,7 @@ msgstr "Sistema"
 
 #: src/preferences-dialog.ui:46
 msgid "Requiere reiniciar la aplicación para aplicarse por completo"
-msgstr "Exige reiniciar o aplicativo para ser totalmente aplicado"
+msgstr "Requer reiniciar o aplicativo para aplicar por completo"
 
 #: src/preferences-dialog.ui:61
 msgid "Abre por defecto la última carpeta utilizada al guardar"
@@ -576,19 +661,4 @@ msgstr "Acelera a conversão usando todos os núcleos da CPU"
 
 #: src/preferences-dialog.ui:75
 msgid "Envía un aviso de escritorio cuando finalice la generación"
-msgstr "Envia uma notificação quando a geração terminar"
-
-#~ msgid "GTK;"
-#~ msgstr "GTK;"
-
-#~ msgid "Keep the summary shorter, between 10 and 35 characters"
-#~ msgstr "Crie DVDs de áudio Hi-Fi"
-
-#~ msgid "No description"
-#~ msgstr "Crie DVDs de áudio de alta fidelidade facilmente."
-
-#~ msgid "Developer name"
-#~ msgstr "Marco P. Cabrera"
-
-#~ msgid "A caption"
-#~ msgstr "Interface principal do aplicativo"
+msgstr "Envia uma notificação quando a geração for concluída"
