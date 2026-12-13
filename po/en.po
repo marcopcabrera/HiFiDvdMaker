@@ -179,7 +179,7 @@ msgstr ""
 
 #: src/window.py:254 src/window.ui:314
 msgid "3. Ajustes de DVD y Audio"
-msgstr "3. DVD & Audio Settings"
+msgstr "3. DVD and Audio Settings"
 
 #: src/window.py:435 src/window.ui:516 src/shortcuts-dialog.ui:4
 #: src/shortcuts-dialog.ui:9
