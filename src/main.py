@@ -148,15 +148,15 @@ class HifidvdmakerApplication(Adw.Application):
             website='https://github.com/marcopcabrera/HiFiDvdMaker',
             issue_url='https://github.com/marcopcabrera/HiFiDvdMaker/issues',
             developers=[
-                'Marco P. Cabrera (Project Direction & Integration)'
+                f"Marco P. Cabrera ({_('Dirección e integración del proyecto')})"
             ],
-            designers=['Marco P. Cabrera (UX/UI Design)'],
+            designers=[f"Marco P. Cabrera ({_('Diseño UX/UI')})"],
             artists=['Marco P. Cabrera'],
             translator_credits='Susana Leão (Portuguese - Portugal)',
         )
 
         about.add_acknowledgement_section(
-            'Technical Assistance', ['Gemini (AI Code Engine)']
+            _('Asistencia técnica'), [f"Gemini ({_('Motor de código IA')})"]
         )
 
         about.present(self.props.active_window)
