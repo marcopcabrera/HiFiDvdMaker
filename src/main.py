@@ -239,9 +239,10 @@ def main(version=None):
     display = Gdk.Display.get_default()
     if display:
         icon_theme = Gtk.IconTheme.get_for_display(display)
-        project_icons = os.path.join(PROJECT_ROOT, 'data', 'icons')
-        if os.path.exists(project_icons):
-            icon_theme.add_search_path(project_icons)
+        # Añadir rutas de Flatpak y locales
+        for path in ['/app/share/icons', os.path.join(PROJECT_ROOT, 'data', 'icons')]:
+            if os.path.exists(path):
+                icon_theme.add_search_path(path)
 
     app = HifidvdmakerApplication()
     return app.run(sys.argv)
