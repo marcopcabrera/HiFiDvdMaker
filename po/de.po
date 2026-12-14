@@ -86,7 +86,7 @@ msgid ""
 "Redesigned unified card UI, responsive 3-column ultra-wide layout, folder "
 "drag-and-drop, audio stream badges, and strict 16:9 cover scaling."
 msgstr ""
-"Einheitliche Karten-UI, 3-Spalten-Layout, Ordner-Drag&Drop, Audio-Badges "
+"Einheitliche Karten-UI, 3-Spalten-Layout, Ordner-Drag-and-Drop, Audio-Badges "
 "und 16:9-Cover-Skalierung."
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:68

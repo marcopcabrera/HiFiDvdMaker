@@ -84,7 +84,7 @@ msgstr "メイン画面"
 msgid ""
 "Redesigned unified card UI, responsive 3-column ultra-wide layout, folder "
 "drag-and-drop, audio stream badges, and strict 16:9 cover scaling."
-msgstr "カードUIの刷新、3列ウルトラワイド対応、フォルダD&D、音声バッジ、16:9カバー表示。"
+msgstr "カードUIの刷新、3列ウルトラワイド対応、フォルダドラッグ＆ドロップ、音声バッジ、16:9カバー表示。"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:68
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:82
