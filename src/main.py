@@ -27,7 +27,7 @@ GLib.set_application_name('HiFi DVD Maker')
 
 # --- 3. CONFIGURACIÓN Y LECTURA DE IDIOMA EN GSETTINGS ---
 LANGUAGES_MAP = [
-    ('system', 'Predeterminado del sistema'),
+    ('system', 'System default'),
     ('ca', 'Català'),
     ('de', 'Deutsch'),
     ('en', 'English'),
@@ -49,15 +49,19 @@ try:
 except Exception:
     pass
 
-# Leer preferencia e inyectar LANGUAGE en el entorno
-saved_lang = None
-try:
-    init_settings = Gio.Settings.new(SCHEMA_ID)
-    saved_lang = init_settings.get_string('language')
+
+def _resolve_effective_language(saved_lang, locale_dir):
     if saved_lang and saved_lang != 'system':
-        os.environ['LANGUAGE'] = saved_lang
-except Exception:
-    pass
+        return saved_lang
+
+    # Si el idioma del sistema no tiene .mo propio (ej. turco), usar inglés ('en')
+    for lang in GLib.get_language_names():
+        if lang in ('C', 'POSIX'):
+            continue
+        mo_path = os.path.join(locale_dir, lang, 'LC_MESSAGES', f'{APP_NAME}.mo')
+        if os.path.exists(mo_path):
+            return None
+    return 'en'
 
 
 # --- 4. RUTAS Y BINDING DE GETTEXT (C Y PYTHON) ---
@@ -69,6 +73,18 @@ LOCALE_DIR = (
     LOCAL_BUILD_PO if os.path.exists(LOCAL_BUILD_PO) else SYSTEM_LOCALE
 )
 
+# Leer preferencia e inyectar LANGUAGE en el entorno
+saved_lang = None
+try:
+    init_settings = Gio.Settings.new(SCHEMA_ID)
+    saved_lang = init_settings.get_string('language')
+except Exception:
+    pass
+
+effective_lang = _resolve_effective_language(saved_lang, LOCALE_DIR)
+if effective_lang:
+    os.environ['LANGUAGE'] = effective_lang
+
 # Binding para C (GTK4 / Libadwaita / GtkBuilder traducen mediante esto)
 try:
     libc = ctypes.CDLL(None)
@@ -76,8 +92,14 @@ try:
     libc.bindtextdomain(domain, LOCALE_DIR.encode('utf-8'))
     libc.bindtextdomain_codeset(domain, b'UTF-8')
     libc.textdomain(domain)
-    if saved_lang and saved_lang != 'system':
-        libc.setenv(b'LANGUAGE', saved_lang.encode('utf-8'), 1)
+    if effective_lang:
+        curr_lc = locale.setlocale(locale.LC_MESSAGES, None)
+        if curr_lc in ('C', 'POSIX', 'C.UTF-8', 'C.utf8'):
+            try:
+                locale.setlocale(locale.LC_MESSAGES, 'en_US.UTF-8')
+            except Exception:
+                pass
+        libc.setenv(b'LANGUAGE', effective_lang.encode('utf-8'), 1)
 except Exception:
     pass
 
@@ -86,7 +108,7 @@ try:
     gettext.bindtextdomain(APP_NAME, LOCALE_DIR)
     gettext.textdomain(APP_NAME)
 
-    languages = [saved_lang] if (saved_lang and saved_lang != 'system') else None
+    languages = [effective_lang] if effective_lang else None
 
     trans = gettext.translation(APP_NAME, localedir=LOCALE_DIR, languages=languages, fallback=True)
     trans.install()
