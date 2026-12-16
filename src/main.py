@@ -73,13 +73,47 @@ LOCALE_DIR = (
     LOCAL_BUILD_PO if os.path.exists(LOCAL_BUILD_PO) else SYSTEM_LOCALE
 )
 
-# Leer preferencia e inyectar LANGUAGE en el entorno
+# Leer preferencia de idioma guardada antes de tocar locales
 saved_lang = None
 try:
     init_settings = Gio.Settings.new(SCHEMA_ID)
     saved_lang = init_settings.get_string('language')
 except Exception:
     pass
+
+# Inicializar los locales de C (si el locale del sistema no existe en Flatpak, usar en_US.UTF-8)
+try:
+    locale.setlocale(locale.LC_ALL, '')
+except Exception:
+    os.environ['LC_ALL'] = 'en_US.UTF-8'
+    try:
+        locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')
+    except Exception:
+        pass
+
+
+def _resolve_effective_language(saved_lang, locale_dir):
+    if saved_lang and saved_lang != 'system':
+        return saved_lang
+
+    # Si el idioma del sistema no tiene .mo propio (ej. turco), usar inglés ('en')
+    for lang in GLib.get_language_names():
+        if lang in ('C', 'POSIX'):
+            continue
+        mo_path = os.path.join(locale_dir, lang, 'LC_MESSAGES', f'{APP_NAME}.mo')
+        if os.path.exists(mo_path):
+            return None
+    return 'en'
+
+
+# --- 4. RUTAS Y BINDING DE GETTEXT (C Y PYTHON) ---
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_BUILD_PO = os.path.join(PROJECT_ROOT, '_build', 'po')
+SYSTEM_LOCALE = '/app/share/locale' if os.path.exists('/app/share/locale') else '/usr/share/locale'
+
+LOCALE_DIR = (
+    LOCAL_BUILD_PO if os.path.exists(LOCAL_BUILD_PO) else SYSTEM_LOCALE
+)
 
 effective_lang = _resolve_effective_language(saved_lang, LOCALE_DIR)
 if effective_lang:
@@ -90,18 +124,20 @@ try:
     libc = ctypes.CDLL(None)
     domain = APP_NAME.encode('utf-8')
     libc.bindtextdomain(domain, LOCALE_DIR.encode('utf-8'))
-    libc.bindtextdomain_codeset(domain, b'UTF-8')
+    libc.bind_textdomain_codeset(domain, b'UTF-8')
     libc.textdomain(domain)
     if effective_lang:
         curr_lc = locale.setlocale(locale.LC_MESSAGES, None)
         if curr_lc in ('C', 'POSIX', 'C.UTF-8', 'C.utf8'):
+            os.environ['LC_ALL'] = 'en_US.UTF-8'
+            libc.setenv(b'LC_ALL', b'en_US.UTF-8', 1)
             try:
-                locale.setlocale(locale.LC_MESSAGES, 'en_US.UTF-8')
+                locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')
             except Exception:
                 pass
         libc.setenv(b'LANGUAGE', effective_lang.encode('utf-8'), 1)
-except Exception:
-    pass
+except Exception as e:
+    print(f"Error configurando locale C: {e}")
 
 # Binding para Python
 try:
