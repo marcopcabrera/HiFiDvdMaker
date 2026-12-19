@@ -199,7 +199,7 @@ class HifidvdmakerApplication(Adw.Application):
             application_name='HiFi DVD Maker',
             application_icon=APP_ID,
             developer_name='Marco P. Cabrera',
-            version='0.1.3',
+            version='0.1.4',
             copyright='© 2026 Marco P. Cabrera',
             license_type=Gtk.License.GPL_3_0,
             website='https://github.com/marcopcabrera/HiFiDvdMaker',

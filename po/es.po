@@ -25,8 +25,8 @@ msgid "Audio;DVD;Burner;GTK;"
 msgstr "Audio;DVD;Grabador;Grabadora;GTK;"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:8
-msgid "Create high-fidelity audio DVDs from your music collection"
-msgstr "Crea DVDs de audio de alta fidelidad a partir de tu colección de música"
+msgid "Create high-fidelity audio DVDs"
+msgstr "Crea DVDs de audio Hi-Fi"
 
 #: data/io.github.marcopcabrera.HiFiDvdMaker.metainfo.xml.in:11
 msgid ""

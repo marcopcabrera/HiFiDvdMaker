@@ -5,7 +5,7 @@
   <project_license>GPL-3.0-or-later</project_license>
 
   <name>HiFi DVD Maker</name>
-  <summary>Create high-fidelity audio DVDs from your music collection</summary>
+  <summary>Create high-fidelity audio DVDs</summary>
 
   <description>
     <p>
@@ -72,6 +72,11 @@
 
 <!-- Historial de versiones -->
   <releases>
+    <release version="0.1.4" date="2026-12-19">
+      <description>
+        <p>Bundled all 13 UI locales for the in-app language switcher, updated English screenshots, shortened AppStream summary, refined branding colors, and added desktop input and display metadata.</p>
+      </description>
+  </release>
     <release version="0.1.3" date="2026-12-13">
       <description>
         <p>Redesigned unified card UI, responsive 3-column ultra-wide layout, folder drag-and-drop, audio stream badges, and strict 16:9 cover scaling.</p>
