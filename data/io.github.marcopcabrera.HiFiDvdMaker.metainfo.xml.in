@@ -60,6 +60,14 @@
       <image>https://raw.githubusercontent.com/marcopcabrera/HiFiDvdMaker/main/data/screenshots/main.png</image>
       <caption>Main application interface</caption>
     </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/marcopcabrera/HiFiDvdMaker/main/data/screenshots/ultrawide.png</image>
+      <caption>Responsive 3-column ultra-wide layout</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/marcopcabrera/HiFiDvdMaker/main/data/screenshots/preferences.png</image>
+      <caption>Audio quality and language preferences</caption>
+    </screenshot>
   </screenshots>
 
 <!-- Historial de versiones -->
