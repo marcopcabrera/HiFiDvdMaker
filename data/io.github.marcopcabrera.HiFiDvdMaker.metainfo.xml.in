@@ -42,8 +42,8 @@
 
   <!-- Colores de marca -->
   <branding>
-    <color type="primary" scheme_preference="light">#3584e4</color>
-    <color type="primary" scheme_preference="dark">#1e5b9e</color>
+    <color type="primary" scheme_preference="light">#f0d6ea</color>
+    <color type="primary" scheme_preference="dark">#3b1f3b</color>
   </branding>
 
   <!-- Capturas de pantalla -->
