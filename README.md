@@ -10,18 +10,24 @@
 
 ## Installation
 
-### Option 1: Download Pre-built Flatpak Bundle (Recommended)
+### Install from Flathub (Recommended)
 
 The easiest way to install **HiFi DVD Maker** on any Linux distribution:
 
-1. Go to the [Releases](https://github.com/marcopcabrera/HiFiDvdMaker/releases) page.
-2. Download the latest `HiFiDvdMaker.flatpak` bundle.
-3. Double-click the downloaded file to open it in your Software Center (GNOME Software / KDE Discover) and click **Install**.
+<a href='https://flathub.org/apps/io.github.marcopcabrera.HiFiDvdMaker'>
+  <img width='240' alt='Download on Flathub' src='https://dl.flathub.org/assets/badges/flathub-badge-en.png'/>
+</a>
 
-Alternatively, you can install the bundle via the terminal:
+Alternatively, install it via the terminal:
 
 ```bash
-flatpak install --user HiFiDvdMaker.flatpak
+flatpak install flathub io.github.marcopcabrera.HiFiDvdMaker
+```
+
+To run the application:
+
+```bash
+flatpak run io.github.marcopcabrera.HiFiDvdMaker
 ```
 
 ## Features
@@ -31,9 +37,9 @@ flatpak install --user HiFiDvdMaker.flatpak
 - **Multiple Output Formats**: Export your creation as an ISO disc image file or directly as a `VIDEO_TS` folder structure.
 - **Standalone DVD Navigation**: Generates standard DVD tracks/chapters that allow skipping forward and backward on any home DVD player or car system using the remote control.
 - **Compilation Cover Art**: Easily upload custom cover art to display as the background for your music compilation disc.
-- **Multilingual Support**: Available in 12 languages.
+- **Multilingual Support**: Available in 13 languages.
 - **GNOME Native**: Crafted with GTK4 and Libadwaita following the latest GNOME Human Interface Guidelines (HIG).
-- **Standalone Flatpak Package**: Fully sandboxed and distributed as a standalone .flatpak bundle for seamless installation across Linux distributions.
+- **Secure Sandbox**: Fully sandboxed and distributed via Flathub using native portals for seamless, secure integration across Linux distributions.
 
 ## Building from Source
 
@@ -56,6 +62,7 @@ flatpak-builder --user --install --force-clean build-dir io.github.marcopcabrera
 # Run the installed application
 flatpak run io.github.marcopcabrera.HiFiDvdMaker
 ```
-### License
+
+## License
 
 This project is licensed under the GPL-3.0-or-later License.
